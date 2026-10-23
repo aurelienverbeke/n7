@@ -1,0 +1,4 @@
+build/
+nxtSegway/
+Makefile
+nxtSegway_exe*
