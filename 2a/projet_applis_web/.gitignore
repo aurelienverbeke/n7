@@ -1,0 +1,8 @@
+# Le front est fait dans frontend/
+backend/src/main/resources/static
+frontend/src/lib/backend.d.ts
+
+.vscode/
+
+# BDD
+hsqldb/mydb*
