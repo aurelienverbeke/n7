@@ -1,0 +1,36 @@
+---
+title: "Rapport itération 1 Nahel"
+author: 
+- Nahel POLAERT
+date: 14 Avril 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/rapport1-npt2886.pdf rapport1-npt2886.txt
+~~~
+
+# Organisation - Dev
+
+Après avoir discuté avec le Scrub Master et le reste de l'équipe de l'architecture du projet ainsi que du diagramme UML, nous avons pu commencer à répartir les tâches et programmer.
+
+# Définition de l'architecture
+
+Comme énoncé, une grande partie a été de définir l'architecture de la base de données et celle de l'application Java.
+
+Après que Aurélien ait défini les besoins ayant le plus de connaissances sur le plan Can7, nous avons pu discuter et convenir d'une arhcitecture de base de données convenable en Json.
+
+Nous avons aussi discuté ensemble de l'architecture à utiliser pour l'application Java (classes, packages, modules...). Une première ébauche bien que fonctionnelle me semblait très peu optimale et très complexe pour pas grand chose. 
+J'avais peur que l'on commence à programmer pour que plus tard nous réalisions qu'il faille tout change à l'architecture. Malheureusement faute d'idée et comme la dead-line approchait j'ai accépté que l'on parte sur ça. Heureusement en commençant à programmer nous avons pu trouver rapidement une solution bien plus adéquate.
+
+# Développement
+
+Je me suis chargé du développement de la classe BaseDonnees entièrement :
+	- Constructeur de la classe qui crée ou récupère les données du fichier Json donné
+	- Ajouter un équipement
+	- Modifier un équipement
+	- Supprimer un équipement
+	- Sauvgarder la base de données dans un fichier Json

@@ -1,0 +1,191 @@
+\documentclass[a4paper, 12pt]{article}
+
+%====================== PACKAGES ======================
+
+\usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
+\usepackage[french]{babel}
+\usepackage[utf8x]{inputenc}
+%Configuration des titres
+\usepackage{titlesec}
+\usepackage{titletoc,tocloft}
+%pour gérer les positionnement d'images
+\usepackage{float}
+\usepackage[export]{adjustbox}
+\usepackage{amsmath}
+%\usepackage{algorithm}
+%\usepackage[noend]{algpseudocode}
+\usepackage{wrapfig}
+%\usepackage{matlab-prettifier}
+\usepackage{graphicx}
+%\usepackage[colorinlistoftodos]{todonotes}
+\usepackage{url}
+%pour la mise en page des tableaux
+\usepackage{array}
+\usepackage{tabularx}
+%pour utiliser \floatbarrier
+%\usepackage{placeins}
+%\usepackage{floatrow}
+%espacement entre les lignes
+\usepackage{setspace}
+%modifier la mise en page de l'abstract
+\usepackage{abstract}
+%police et mise en page (marges) du document
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+%\usepackage{newtxtext,newtxmath}
+%Pour les galerie d'images
+\usepackage{subfig}
+%Pour les polices plus grosses
+\usepackage{moresize}
+%pour les informations sur un document compilé en PDF et les liens externes / internes
+\usepackage{hyperref}
+
+%====================== INFORMATION ET REGLES ======================
+
+\hypersetup{							% Information sur le document
+pdfauthor = {Amir Sif Eddine Bersali, Aurélien Verbeke, Nahel Polaert, Saad Benjelloun Harzimi, Thomas Rodrigues--Larcher, Yan Rabefaniraka},			% Auteurs
+pdftitle = {Rapport projet long TOB},			% Titre du document
+pdfsubject = {Outil technique CAn7},		% Sujet
+pdfkeywords = {Rapport, CAn7, TOB}	% Mots-clefs
+%pdfstartview={FitH},
+%colorlinks=true,
+%    linkcolor=blue,
+%    filecolor=magenta,      
+%    urlcolor=blue,}					% ajuste la page à la largueur de l'écran
+%pdfcreator = {YanR},% Logiciel qui a crée le document
+%pdfproducer = {} % Société avec produit le logiciel
+}
+
+\newcommand{\pd}[2]{\frac{\partial{#1}}{\partial{#2}}}
+\newcommand{\pdd}[2]{\frac{\partial^2{#1}}{\partial{#2}^2}}
+
+% a chaque nouvelle partie, la numérotation des sections repart de zéro
+\makeatletter
+\@addtoreset{section}{part}
+\makeatother
+
+% affichage des titres
+\titlespacing*{\section}{0cm}{2.5cm}{0.5cm}
+\titlespacing*{\part}{0cm}{-0.2cm}{1cm}
+\titleformat{\part}[hang]{\bfseries\Huge}{\thepart \ --}{12pt}{}
+\titleformat*{\section}{\Large\bfseries}
+
+\setcounter{tocdepth}{2} % dans la table des matières, on s'arrête aux sous-sections
+
+% affichage des différentes tables
+\setlength{\cftsecindent}{0.5cm}
+\setlength{\cftsubsecindent}{1cm}
+\renewcommand{\cftbeforesecskip}{0.3cm}
+\renewcommand{\cftfigpresnum}{\textsc{Figure} \ }
+\setlength{\cftfignumwidth}{2.5cm}
+\renewcommand{\cfttabpresnum}{\textsc{Table} \ }
+\setlength{\cfttabnumwidth}{2.3cm}
+
+%espacement entre les lignes d'un tableau
+\renewcommand{\arraystretch}{1.5}
+
+%régler l'espacement entre les lignes
+\newcommand{\HRule}{\rule{\linewidth}{1.5mm}}
+
+%======================== DEBUT DU DOCUMENT ========================
+\begin{document}
+
+%page de garde
+\renewcommand\thepage{} % ne pas numéroter
+\input{./title.tex}
+
+%sommaire
+\setcounter{page}{1}
+\renewcommand\thepage{\arabic{page}}
+\tableofcontents
+
+%====================== INCLUSION DES PARTIES ======================
+
+\newpage
+\part{Introduction}
+
+L'objectif du projet est de créer un outil de préparation des prestations pour l'association \textsc{CAn7}. Il servira à préparer des plans des équipements présents et de leur interconnexion, mais aussi à fournir des données techniques utiles à leur configuration.
+
+Pour plus de détails, veuillez consulter les documents de présentation des sujets (\texttt{sujets.pdf}) et de fonctionnalités (\texttt{fonctionnalites.pdf}).
+
+\newpage
+\part{Itération 0}
+
+\section{Organisation et gestion de projet}
+
+La première étape était de définir une organisation pour le bon déroulement du projet. Nous devions respecter une approche \textsc{Scrum}.
+
+Le rôle de scrum master est attribué à Aurélien par sa connaissance de l'association ainsi que son souhait de gérer le projet. En raison de la faible quantité de personnes dans l'équipe, il ne nous est pas demandé d'attribuer le rôle de Product Owner à quelqu'un.
+
+Pour le suivi de l'avancement du projet, nous avons choisi l'outil Jira. C'est un outil professionnel que nous pourrions être amenés à utiliser dans notre futur.
+
+\section{Structure de l'application}
+
+L'application va utiliser une base de données pour gérer les équipements. Nous avons choisi de l'implémenter sous la forme d'un simple fichier \textsc{Json}. C'est un type lisible, portable et qui ne nécessite pas de Système de Gestion de Base de Données.
+
+Cette << base de données >> contient à la fois la description technique de tous les éléments (nom, type, ports physiques, consommation électrique...) mais aussi la structure de l'application (champs à afficher pour chaque catégorie (lumière, enceinte, amplificateur) d'équipement notamment).
+
+\bigskip
+
+Lors de l'itération 0, nous avons aussi défini la structure (\textsc{Uml}) de la partie de l'application \textsc{Java} qui gèrera le catalogue d'équipements. Elle est la suivante :
+\begin{figure}[H]
+	\begin{center}
+		\includegraphics[width=12cm]{uml_catalogue}
+	\end{center}
+\end{figure}
+
+L'objectif était d'avoir une structure qui évolue seule si on ajoute des équipements et surtout des catégories d'équipement.
+En effet, la solution initiale consistait à avoir une classe abstraite \texttt{Equipement} et des classes filles (\texttt{Lumiere}, \texttt{Enceinte}...), chacune utilisant des caractéristiques propres héritant d'une classe abstraite (\texttt{CaracteristiquesLumiere}, \texttt{CaracteristiquesEnceinte}...).
+
+
+Cette solution rendait beaucoup trop compliqué l'écriture du code et l'évolutivité de celui-ci.
+
+\newpage
+\part{Itération 1}
+
+L'objectif de l'itération 1 était d'avancer le plus possible sur la gestion du catalogue d'équipements.
+
+Il fallait en particulier des classes fonctionnelles qui permettent de lire le catalogue, ajouter des équipements, en modifier... 
+
+Ce travail a donc été réparti sur 3 personnes, une par classe (\texttt{BaseDonnees}, \texttt{Catalogue} et \texttt{Equipement}). Une autre personne s'est chargée s'un système de test simple sous la forme d'un menu textuel.
+
+Enfin, puisque tout le monde ne pouvait pas travailler dessus, nous avons choisi de commencer la partie graphique : celle du catalogue, qui est indépendante, et la fenêtre principale de l'application. Après essais et réflexion commune, nous avons choisi la librairie \textsc{JavaFX}. C'est une solution plus récente et qui offre plus de possibilités. Les premiers codes écrits en \textsc{Swing} seront portés sous \textsc{JavaFX}.
+
+\bigskip
+
+D'un point de vue organisation, nous pourrions nous reprocher de s'y être pris trop tard. L'itération suivante étant durant les vacances, cela se passera très certainement mieux.
+
+\newpage
+\part{Itération 2}
+
+L'objectif de l'itération 2 était de consolider les classes << back >> concernant le catalogue et la base de données et de commencer à créer l'interface graphique.
+
+\bigskip
+
+Nous avons donc créé des exceptions supplémentaires levées par les classes du catalogue qui vérifient la bonne forme de l'ensemble des paramètres reçus par les fonctions. Ces classes ont par la suite été testées avec la librairie \texttt{JUnit}.
+
+La librairie de gestion des objects \textsc{Json} a aussi été changée pour utiliser \texttt{Jackson}, une librairie plus moderne et efficace.
+
+\bigskip
+
+Nous avons aussi commencé à écrire le code de l'interface graphique. A ce jour, elle se contente d'afficher les trois onglets << Dessin >>, << Plans >> et << Données techniques >>, ainsi que le catalogue à droite de l'écran << Dessin >>. Ce dernier est pour l'instant peu esthétique et complet mais donne un aperçu de ce qui pourra exister.
+
+La partie dessin à proprement parler (dépot des équipements, tracé des câbles...) a été commencée mais n'a pas pu être testée ni intégrée à l'application existante par manque de temps.
+
+\section{User Stories réalisées}
+
+Pour cette itération, nous avons donc réalisé:
+\begin{itemize}
+	\item Ajouter / Supprimer / Modifier un élément de la BDD à l'aide de boutons.
+	\item Drag & Drop (non testée).
+	\item Se déplacer sur le dessin (non testée).
+\end{itemize}
+
+En somme, on voit que le travail a été surtout fait dans le \textit{back} pour réadapter notre travail
+précédent à nos avancées et à améliorer nos outils existants.
+
+\section{Organisation}
+
+D'un point de vue organisationnel, il est toujours compliqué pour beaucoup de travailler sur le projet en parallèle des autres dans les autres matières, et la majorité du travail du sprint 2 a été effectué entre les sprints 1 et 2 durant les vacances.
+
+\end{document}

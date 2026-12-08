@@ -1,0 +1,80 @@
+% Compte-rendu minimal du mini-projet SDA : LCA et TH
+% Auteur : VERBEKE Aurélien
+% Groupe de TP : G
+
+
+**Consigne :** Vous devez écrire vos réponse à la place des ... en laissant
+une ligne vide avant et deux après votre réponse.
+
+**Remarque :** Ce document utilise le langage Markdown. On peut en engendrer
+une version PDF en faisant par exemple :
+
+~~~
+pandoc --toc -N -o LISEZ-MOI.pdf LISEZ-MOI.txt
+~~~
+
+
+# Exercice 1
+
+## Question 1.4
+
+**Indiquer les inconvénients/avantages d'une implantation par listes chaînées
+d'une SDA.**
+
+- Avantages :
+	- La taille est dynamique, on ne stocke pas plus que necessaire.
+	- C'est assez maniable sans avoir a ecrire une grosse quantite de code.
+- Inconvenients :
+	- On est obliges de parcourir toute la liste, surtout si l'element recherche est en fin de liste ou n'existe pas.
+	- Ca peut rapidement etre dangereux avec la memoire si on se trompe dans le code.
+
+
+
+# Évaluation expérimentale.
+
+## Performance comparée de LCA et TH
+
+Indiquer ici les résultats obtenus.
+
+L'utilisation des tables de hachage est en moyenne entre 2 et 3 fois plus lente qu'une simple liste chainee.
+
+
+
+## Qualité du générateur aléatoire
+
+Indiquer les conclusions quant à la qualité du générateur aléatoire.
+
+On a une différence entre minimum et maximum de fréquences de 200 pour 1.000.000 tirages.
+Une erreur de 0,02% semble acceptable.
+
+
+
+# Principales difficultés rencontrées
+
+Indiquer ici les principales difficultés rencontrées lors de la réalisation de
+ce projet et comment elles ont été surmontées ou contournéeS.
+
+Je ne crois pas avoir particulièrement rencontré de difficultés lors de la réalisation du projet.
+
+
+
+# Informations complémentaires
+
+Indiquer ici les informations qui pourraient aider à la compréhension du
+travail réalisé.
+
+Cette partie peut être vide.
+
+Réponse à la question : "Il aurait été plus judicieux que Chercher_Pointeur_Cle lève Cle_Absente_Exception, non ?"
+Je ne trouve pas, il me semble logique de retourner un pointeur Null quand la cellule n'existe pas.
+
+
+
+
+# Bilan personnel
+
+Quel bilan personnel tirez-vous de ce mini-projet ?
+
+Meme si je connaissais déjà le principe, le projet m'a permis de me remettre en mémoire la réalisation d'une liste chainée que j'avais effectuée en C il y a un certain temps...
+
+C'était aussi un bon exercice d'entraînement pour les modules.

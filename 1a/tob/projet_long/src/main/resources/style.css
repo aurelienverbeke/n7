@@ -1,0 +1,70 @@
+.root {
+	-fx-base: #2e2e2e;
+	-fx-background: #2e2e2e;
+	-fx-text-fill: white;
+	-fx-font-family: "Segoe UI", sans-serif;
+	-fx-font-size: 13px;
+}
+
+.label, .button, .menu-button, .menu-item {
+	-fx-text-fill: white;
+}
+
+.button {
+	-fx-background-color: #3e3e3e;
+	-fx-border-color: #555;
+	-fx-border-radius: 4;
+	-fx-background-radius: 4;
+	-fx-padding: 6 12;
+}
+.button:hover {
+	-fx-background-color: #505050;
+}
+.button:pressed {
+	-fx-background-color: #606060;
+}
+
+.menu-bar {
+	-fx-background-color: #1f1f1f;
+}
+.menu {
+	-fx-text-fill: white;
+}
+.menu-item {
+	-fx-background-color: #2e2e2e;
+}
+.menu-item:hover {
+	-fx-background-color: #3a3a3a;
+}
+
+.tab-pane {
+	-fx-tab-min-width: 100px;
+	-fx-tab-max-width: 200px;
+	-fx-background-color: #2e2e2e;
+}
+.tab-pane .tab {
+	-fx-background-color: #3e3e3e;
+	-fx-text-base-color: white;
+}
+.tab-pane .tab:selected {
+	-fx-background-color: #505050;
+}
+
+.split-pane-divider {
+	-fx-background-color: #444;
+}
+
+/* Catalogue */
+.tree-view {
+	-fx-background-color: #2e2e2e;
+	-fx-control-inner-background: #2e2e2e;
+	-fx-text-fill: white;
+}
+.tree-cell {
+	-fx-text-fill: white;
+}
+.tree-cell:selected {
+	-fx-background-color: #555;
+	-fx-text-fill: white;
+}
+

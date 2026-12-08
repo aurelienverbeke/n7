@@ -1,0 +1,207 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\definecolor{javared}{rgb}{0.6,0,0} % for strings
+\definecolor{javagreen}{rgb}{0.25,0.5,0.35} % comments
+\definecolor{javapurple}{rgb}{0.5,0,0.35} % keywords
+\definecolor{javadocblue}{rgb}{0.25,0.35,0.75} % javadoc
+
+\lstset{
+  language=Java,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{javapurple}\bfseries,
+  stringstyle=\color{javared},
+  commentstyle=\color{javagreen}\itshape,
+  morecomment=[s][\color{javadocblue}]{/**}{*/},
+  numbers=left,
+  numberstyle=\tiny,
+  stepnumber=1,
+  numbersep=5pt,
+  tabsize=2,
+  showspaces=false,
+  showstringspaces=false
+}
+
+\title{Rapport détaillé du projet long TOB \\ Outil CAn7}
+\author{
+  Saad BENJELLOUN HARZIMI \and
+  Amir Sif Eddine BERSALI \and
+  Yan RABEFANIRAKA \and
+  Thomas RODRIGUES–LARCHER \and
+  Aurélien VERBEKE \and
+  Nahel POLAERT
+}
+\date{Enseeiht --- SN 1A --- Groupe GH01 \\ Année 2024--2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\includegraphics[width=0.25\textwidth]{logo.png} % Remplacez par le logo de l'association si disponible
+\end{center}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Dans le cadre du projet long TOB, nous avons développé un outil destiné à l’association CAn7, organisatrice de prestations audiovisuelles. Ce logiciel vise à :
+\begin{itemize}
+    \item Gérer un catalogue d’équipements (micros, consoles, câbles, etc.),
+    \item Préparer les prestations (plans de câblage, informations techniques),
+    \item Générer des documents d'aide pour les prestations.
+\end{itemize}
+Le projet a été mené selon l'approche agile vue en cours, permettant d’intégrer les retours du client (professeurs) et d’itérer rapidement sur les fonctionnalités.
+
+\section{Gestion de projet et organisation}
+
+\subsection{Méthodologie Scrum}
+Nous avons adopté comme schéma Scrum pour organiser le travail :
+\begin{itemize}
+    \item \textbf{Scrum Master} : Aurélien VERBEKE
+    \item \textbf{Product Owner} : Nahel POLAERT
+    \item \textbf{Developers} : Saad BENJELLOUN HARZIMI, Amir Sif Eddine BERSALI, Yan RABEFNAIRAKA, Thomas RODRIGUES--LARCHER
+    \item \textbf{Outil de gestion} : Jira pour le suivi des tâches et la planification
+    \item \textbf{Réunions régulières} : points réguliers, revues de sprints et travaux de réflexion en commun
+    \item \textbf{Discord / WhatsApp} : Communication entre membres du groupe, centralisation des liens utiles.
+\end{itemize}
+
+\subsection{Répartition des tâches}
+Les tâches se sont principalement divisées entre ces parties spécifiques :
+\begin{itemize}
+    \item \textbf{Interface graphique} : JavaFX avec la prise en main de la librairie et la mise en place des différents outils visuels pour l'utilisateur (dessin, catalogue intéractif, 
+    \item \textbf{Gestion des données} : catalogue, sérialisation JSON avec la structuration des données et la prise en main de javax.json puis de JACKSON.
+    \item \textbf{Tests et robustesse} : validation de la base de données et des features de l'interface, gestion des exceptions.
+\end{itemize}
+
+\section{Architecture logicielle}
+
+L’application repose sur l'architecture suivante :
+\begin{itemize}
+    \item \textbf{Modèle} : Classe abstraite \texttt{Equipement} et classes spécialisées par catégorie
+    \item \textbf{Catalogue} : Gestion centralisée des équipements via la classe \texttt{Catalogue}
+    \item \textbf{Stockage} : Fichiers JSON, sérialisés/désérialisés avec Jackson
+    \item \textbf{Interface} : JavaFX, séparation claire entre vue, modèle et contrôleur
+\end{itemize}
+
+\subsection{Schéma d’architecture}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{UML.png} % Ajoutez un schéma UML si disponible
+\end{center}
+
+\section{Développement de l’application JavaFX}
+
+\subsection{Fenêtre principale et navigation}
+
+L’application s’ouvre sur une fenêtre principale comportant :
+\begin{itemize}
+    \item Une \textbf{barre de menus} (Fichier, Fenêtre, Aide) pour les actions globales (nouveau, sauvegarder, exporter, quitter, accès au manuel utilisateur).
+    \item Un \textbf{TabPane} avec trois onglets principaux :
+    \begin{itemize}
+        \item \textbf{Dessin} : plan interactif pour organiser et relier les équipements,
+        \item \textbf{Plans} : visualisation et gestion des plans de câblage,
+        \item \textbf{Données techniques} : affichage et édition des caractéristiques des équipements.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Onglet "Dessin" : gestion graphique du catalogue}
+
+\begin{itemize}
+    \item \textbf{Catalogue dynamique} (panneau latéral) : organisation par catégories, liste des équipements via \texttt{ListView}, sélection pour édition ou suppression.
+    \item \textbf{Barre d’outils} : boutons pour ajouter, modifier, supprimer un équipement, avec gestion des erreurs.
+    \item \textbf{Zone de dessin} : placement et liaison des équipements (drag-and-drop), représentation graphique avec \texttt{Circle} et \texttt{Line}.
+\end{itemize}
+
+\subsection{Formulaires dynamiques}
+
+L’ajout ou la modification d’un équipement déclenche un formulaire :
+\begin{itemize}
+    \item Sélection de la catégorie (si ajout),
+    \item Saisie des champs spécifiques et communs (générés dynamiquement à partir du JSON),
+    \item Validation des types (texte, nombre, booléen), gestion des exceptions.
+\end{itemize}
+
+\subsection{Exemple de code Java : création d’un formulaire}
+
+\begin{lstlisting}
+// Extrait simplifié de ApplicationFenetre.java
+private void formulaireAjouterEquipement(Equipement equipementAModifier,
+                                         String categorieModif) {
+    // ... sélection de la catégorie
+    ObjectNode caracteristiques = (ObjectNode) BaseDonnees.getForme()
+                                                .get(categorieChoisie);
+    // Génération dynamique des champs à partir du JSON
+    Iterator nomsChamps = caracteristiques.get("champs").fieldNames();
+    while (nomsChamps.hasNext()) {
+        String nomChamp = nomsChamps.next();
+        TextInputDialog dialogChamp = new TextInputDialog();
+        dialogChamp.setTitle("Ajouter un équipement");
+        dialogChamp.setHeaderText("Saisissez la valeur pour : " + nomChamp);
+        dialogChamp.showAndWait();
+        String valeurChamp = dialogChamp.getResult();
+        // Validation du type et ajout au JSON
+    }
+    // Ajout ou modification dans le catalogue
+}
+\end{lstlisting}
+
+\section{Fonctionnalités détaillées}
+
+\begin{itemize}
+    \item \textbf{Gestion du catalogue} : ajout, modification, suppression, visualisation dynamique.
+    \item \textbf{Préparation de prestations} : création de plans de câblage, placement graphique, génération de listes d’équipements.
+    \item \textbf{Export et sauvegarde} : sauvegarde JSON, export pour usage logistique.
+    \item \textbf{Aide intégrée} : accès direct au manuel utilisateur.
+\end{itemize}
+
+\section{Gestion des données et logique métier}
+
+\begin{itemize}
+    \item \textbf{Catalogue observable} : mise à jour en temps réel de l’interface lors des modifications.
+    \item \textbf{Gestion des exceptions} : catégorie inexistante, identifiant dupliqué, etc., avec alertes utilisateur.
+    \item \textbf{Sérialisation JSON} : mapping automatique entre objets Java et structure JSON, persistance fiable.
+\end{itemize}
+
+\section{Tests, validation et perspectives}
+
+\subsection{Tests et validation}
+\begin{itemize}
+    \item \textbf{Tests unitaires} (JUnit) sur le modèle et le catalogue.
+    \item \textbf{Tests d’intégration} : UI, contrôleur, modèle, stockage.
+    \item \textbf{Validation utilisateur} : observations d'Aurélien et Nahel, membres de CAn7.
+\end{itemize}
+
+\subsection{Perspectives d’évolution}
+\begin{itemize}
+    \item Fonctionnalités collaboratives (multi-utilisateur, synchronisation en ligne),
+    \item Génération de documents PDF,
+    \item Ergonomie (thèmes, accessibilité),
+    \item Extension à d’autres types de prestations.
+\end{itemize}
+
+\section{Conclusion}
+
+Ce projet nous a permis de commencer à développer une application Java robuste et ergonomique, qui avec plus de temps, aurait été adaptée aux besoins de l’association CAn7.  
+De ce projet, nous avons acquis des compétences en architecture logicielle, JavaFX, gestion de projet agile et travail collaboratif.
+On pense que ce début de projet long constitue une base suffisamment solide pour que cet outil puisse être terminé puis réutilisé par les membres de l'association.
+
+\section*{Annexes}
+\begin{itemize}
+    \item Extraits de code Java (\texttt{ApplicationFenetre.java}, \texttt{Catalogue.java}, etc.)
+    \item Captures d’écran de l’application
+    \item Diagrammes UML
+    \item Manuel utilisateur
+\end{itemize}
+
+\end{document}

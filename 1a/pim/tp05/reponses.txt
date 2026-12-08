@@ -1,0 +1,21 @@
+1.1
+.ads : specification des modules
+.adb : implementation des modules
+
+1.2
+Ce sont des fonctions accessibles depuis l'exterieur du module, elles sont donc a specifier dans le .ads
+
+1.3
+La fonction est interne au module
+
+1.4
+- le type T_Mois
+- le type T_Date (mais il n'aura pas de detail sur son contenu)
+- les procedures Initialiser et Afficher
+- les fonctions Le_Jour, Le_Mois, L_Annee
+
+1.6
+On doit pouvoir initialiser une date
+
+1.7
+On ne pourra plus faire d'affectation ni de test d'egalite

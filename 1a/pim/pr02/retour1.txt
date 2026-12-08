@@ -1,0 +1,20 @@
+
+* Voir le retour général sur Moodle, rubrique TD & TP & Mini-projets.
+* Voir le retour automatique, fichier pr02/retour1-automatique.txt sur Gitlab.
+
+* Un couple a trois éléments. Étrange...
+* Le commentaire suivant devrait être sur la ligne du `else` :
+
+		-- Le pointeur pointe sur un couple, la cle existe donc deja
+		else
+
+* Idem pour le suivant + seule la deuxième partie est utile.
+
+		-- Le pointeur ne pointe sur rien, la cle n'existe pas encore
+		if Pointeur_Cle = Null then
+
+* Il aurait été plus judicieux que Chercher_Pointeur_Cle lève
+  Cle_Absente_Exception, non ?
+
+* Le nom de Chercher_Pointeur_Cle est mal choisi car c'est une fonction.  Son
+  nom doit décrire l'objet obtenu.

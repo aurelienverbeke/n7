@@ -1,0 +1,24 @@
+---
+title: "Rapport itération 2 Thomas"
+author: 
+- Thomas RODRIGUES LARCHER
+date: 12 Mai 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/rapport2-trr8404.pdf rapport2-trr8404.txt
+~~~
+
+# Application JavaFX
+
+Dans l'interface visuelle de l'application, je me suis chargé d'implémenter le lien entre les boutons du catalogue et le catalogue lui-même.
+
+Sur les 4 boutons, j'ai pu faire l'implémentation complète du bouton Ajouter. 
+
+L'implémentation de cette fonction à consisté en partie à créer un formulaire pour l'utilisateur.
+
+J'ai ensuite testé ce formulaire sur plusieurs équipements pour vérifier qu'ils s'ajoutent dans la base de données.

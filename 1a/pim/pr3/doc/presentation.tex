@@ -1,0 +1,216 @@
+\documentclass{beamer}
+
+\usepackage{ae,lmodern}
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc} % un package
+\usepackage[T1]{fontenc} % un second package
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{comment}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{svg}
+\usepackage{caption}
+\usepackage{wrapfig}
+\usepackage{array}
+\usepackage{moresize}
+\usepackage{subcaption}
+\usepackage{appendixnumberbeamer}
+\usepackage{setspace}
+
+\usetikzlibrary {graphs,graphdrawing,mindmap}
+\usegdlibrary {trees, layered}
+
+\definecolor{couleur_fond_code_fonce}{HTML}{272822}
+\definecolor{couleur_fond_code_clair}{HTML}{D3D3D3}
+
+\newminted{ada}{autogobble, style=default, fontsize=\scriptsize}
+\newminted{bash}{autogobble, style=emacs}
+
+\addto\captionsfrench{%
+\def\figurename{\small\textsc{Fig}.}
+}
+
+\setbeamertemplate{sidebar left}{\usebeamerfont{navigation symbols} \usebeamercolor[fg]{navigation symbols} \tiny \vfill \hspace{0.05cm} \insertframenumber \medspace /\medspace \inserttotalframenumber \vspace{0.1cm}}
+
+\setbeamerfont{note page}{size=\tiny}
+
+\newcommand{\backupbegin}{
+   \newcounter{finalframe}
+   \setcounter{finalframe}{\value{framenumber}}
+}
+\newcommand{\backupend}{
+   \setcounter{framenumber}{\value{finalframe}}
+}
+
+\begin{document}
+
+\begin{frame}
+
+\begin{center}
+\vspace*{-0.5cm}
+\textsc{\huge ENSEEIHT} \\
+\textsc{\large 1SN} \\[1.1cm]
+
+\textsc{\fontsize{25pt}{25pt}\selectfont Recette de projet} \\[0.2cm]
+
+{\large Compression - décompression de fichiers grâce à la méthode de Huffman} \\[1.1cm]
+
+{\scriptsize
+CHAQUIR Sami, VERBEKE Aurélien \\[0.2cm]
+Année : 2024 - 2025 \\
+}
+
+\vfill
+\includegraphics[height=1cm]{logo_n7}
+\vspace*{-1cm}
+
+\end{center}
+
+\end{frame}
+
+
+
+
+
+\section{Démonstration}
+
+\begin{frame}{Démonstration}{Etapes de test}
+    \begin{itemize}
+        \item Compilation
+        \vspace{0.5cm}
+        \item Tests unitaires
+        \vspace{0.5cm}
+        \item Tests automatiques
+        \vspace{0.5cm}
+        \item Tests sur fichiers PDF, texte, image et audio
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Démonstration}{Table ASCII}
+    \begin{figure}
+        \centering
+        \includegraphics[width=10.5cm]{table_ascii.png}
+    \end{figure}
+\end{frame}
+
+
+
+
+
+\section{Architecture}
+
+\begin{frame}{Architecture}{Modules}
+    \begin{center}
+    \resizebox{10cm}{6.5cm}{
+    \begin{tikzpicture}[outer sep=0pt]
+        \node (arbre) at (0,0) [circle,minimum size=4cm,fill,draw,thick,blue!50,text=black] {P\_Arbre\_Huffman};
+        \node (utils) at (6, 0) [circle,minimum size=2cm,fill,draw,thick,green!50!black!50,text=black] {Utils};
+        \node (comp) at (10, 3) [circle,minimum size=3cm,fill,draw,thick,orange!50,text=black] {Compresser};
+        \node (decomp) at (10, -3) [circle,minimum size=3cm,fill,draw,thick,orange!50,text=black] {Decompresser};
+        
+    
+        \path (arbre) to[circle connection bar switch color=from (blue!50) to (green!50!black!50)] (utils);
+        \path (utils) to[circle connection bar switch color=from (green!50!black!50) to (orange!50)] (comp);
+        \path (utils) to[circle connection bar switch color=from (green!50!black!50) to (orange!50)] (decomp);
+        \path (arbre) to[circle connection bar switch color=from (blue!50) to (orange!50)] (comp);
+        \path (arbre) to[circle connection bar switch color=from (blue!50) to (orange!50)] (decomp);
+    \end{tikzpicture}}
+    \end{center}
+\end{frame}
+
+
+
+
+
+\begin{frame}[fragile]{Architecture}{Types --- Arbre de Huffman}
+    \begin{adacode}
+        -- Represente un noeud
+        type T_Noeud is record
+            Valeur : Integer_16;
+            Poids : Unsigned_32;
+            Parent : T_Arbre_Huffman;
+            Fils_Gauche : T_Arbre_Huffman;
+            Fils_Droit : T_Arbre_Huffman;
+        end record;
+
+        
+        
+        -- Pointeur sur noeud
+        type T_Arbre_Huffman is access T_Noeud;
+    \end{adacode}
+\end{frame}
+
+
+
+
+
+\begin{frame}[fragile]{Architecture}{Types --- Table de Huffman}
+    \begin{adacode}
+        type T_Element_Table_Huffman is record
+            Valeur : Integer_16;
+            Code : array (Unsigned_8(0)..Unsigned_8(31)) of Unsigned_8;
+            Nb_Bits_Code : Unsigned_16;
+        end record;
+
+        
+    
+        type T_Table_Huffman is record
+            Elements : array (Unsigned_16(0)..Unsigned_16(256))
+                                                    of T_Element_Table_Huffman;
+            Nb_Elements : Unsigned_16;
+        end record;
+    \end{adacode}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Architecture}{Algorithmes principaux}
+    \begin{center}
+    \resizebox{4.5cm}{3cm}{
+    \begin{tikzpicture}[outer sep=0pt]
+        \node (arbre) at (0,0) [circle,minimum size=4cm,fill,draw,thick,blue!50,text=black] {P\_Arbre\_Huffman};
+        \node (utils) at (6, 0) [circle,minimum size=2cm,fill,draw,thick,green!50!black!50,text=black] {Utils};
+        \node (comp) at (10, 3) [circle,minimum size=3cm,fill,draw,thick,orange!50,text=black] {Compresser};
+        \node (decomp) at (10, -3) [circle,minimum size=3cm,fill,draw,thick,orange!50,text=black] {Decompresser};
+        
+    
+        \path (arbre) to[circle connection bar switch color=from (blue!50) to (green!50!black!50)] (utils);
+        \path (utils) to[circle connection bar switch color=from (green!50!black!50) to (orange!50)] (comp);
+        \path (utils) to[circle connection bar switch color=from (green!50!black!50) to (orange!50)] (decomp);
+        \path (arbre) to[circle connection bar switch color=from (blue!50) to (orange!50)] (comp);
+        \path (arbre) to[circle connection bar switch color=from (blue!50) to (orange!50)] (decomp);
+    \end{tikzpicture}}
+    \end{center}
+    \begin{itemize}
+        \item Compression : Arguments ligne de commande \textrightarrow{} Occurrences \textrightarrow{} Arbre de Huffman \textrightarrow{} Table de Huffman \textrightarrow{} Compression \textrightarrow{} Fermeture
+        \vspace{0.5cm}
+        \item Décompression : Arguments ligne de commande \textrightarrow{} Arbre de Huffman \textrightarrow{} Décodage \textrightarrow{} Fermeture
+    \end{itemize}
+\end{frame}
+
+
+
+
+
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+    Travail abouti
+
+    \bigskip
+    
+    Perspectives d'amélioration
+    \begin{itemize}
+        \item S'assurer de la décompressabilité d'un fichier pour \texttt{Decompresser}
+        \item Optimiser le stockage du code d'un octet dans la table de Huffman
+    \end{itemize}
+\end{frame}
+
+\end{document}

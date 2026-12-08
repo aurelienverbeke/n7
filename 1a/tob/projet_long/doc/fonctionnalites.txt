@@ -1,0 +1,102 @@
+---
+title: "Fonctionnalités - Projet long TOB - Groupe GH01"
+author: 
+- Amir Sif Eddine BERSALI
+- Aurélien VERBEKE
+- Nahel POLAERT
+- Saad BENJELLOUN HARZIMI
+- Thomas RODRIGUES--LARCHER
+- Yan RABEFANIRAKA
+date: 15 Février 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc --toc -N -o ../livrables/fonctionnalites.pdf fonctionnalites.txt
+~~~
+
+\pagebreak
+
+# Présentation générale
+
+Le sujet retenu est une banque d'outils pour l'association technique audiovisuelle CAn7.
+
+Cet outil se présentera sous la forme d'un menu d'accueil qui redirigera vers plusieurs sous-outils :
+
+- Préparation des prestations (outil principal)
+- Utilisation d'une console son comme console lumière (outil << bonus >>)
+
+![Design du menu d'accueil](design_accueil.png)
+
+On pourra ouvrir plusieurs instances de chacun des 2 outils.
+
+# Outil de préparation des prestation
+
+L'outil de préparation des prestations se compose de trois onglets :
+
+- << Dessin >> : L'utilisateur dispose les éléments et les relie entre eux
+- << Plans >> : L'utilisateur peut visualiser les plans de câblage déduits automatiquement du dessin
+- << Données techniques >> : L'utilisateur consulte les données techniques pour la configuration des processeurs son
+
+L'outil permettra d'exporter et importer des << scènes >>, *i.e.* l'ensemble des câblages réalisés et des calculs effectués (s'ils ont pu l'être), à la fois sous un format utile à l'outil et sous format PDF utilisable pendant les prestations.
+
+## Onglet << Dessin >>
+
+![Design de l'onglet << Dessin >>](design_dessin.png)
+
+L'onglet << Dessin >> permet à l'utilisateur de dessiner une scène virtuelle sur une feuille blanche.
+
+Dans ce but, plusieurs outils sont à sa disposition.
+
+A droite de l'écran se trouvent notamment 3 onglets :
+
+- Catalogue : Liste des éléments disposables sur la feuille blanche. On peut les utilisant en les glissant sur la feuille.
+- Groupes : Groupes géographiques définis par l'utilisateur pour le calcul de la répartition des éléments sur les différentes phases électriques.
+- Calques : Calques de dessin. L'utilisateur peut utiliser plusieurs << couches >>. C'est utile si l'utilisateur dessine son plan comme dans la réalité, vu de haut, où certains éléments peuvent se chevaucher. On peut régler la position relative des calques et leur opacité.
+
+Après avoir disposé ses éléments, l'utilisateur les relie entre eux (signaux uniquement, pas d'électricité). A cette fin, il dispose en haut de l'écran de 4 outils de câblage correspondant aux 4 types de câbles disponibles : (de gauche à droite) link XLR/PowerCon, XLR, Speakon, Ethernet.
+
+Pour connecter deux éléments, l'utilisateur doit d'abord sélectionner le type de câble. Ensuite, il clique sur le premier élément à câbler. S'affiche alors une liste déroulante des ports disponibles, l'utilisateur sélectionne le port qui lui convient. De même pour le deuxième élément. L'outil fera bien évidemment attention au sens des câbles XLR (on ne pourra pas brancher un câble mâle/mâle ou femelle/femelle).
+
+S'il doit modifier un câblage, l'utilisateur clique sur le câble, modifie le port sur un des deux éléments, et si une incompatibilité de connecteur XLR apparaît, l'outil demande à l'utilisateur de choisir un nouveau port sur le deuxième élément.
+
+Le câblage électrique est déterminé automatiquement en fonction de la puissance des appareils. Pour ne pas que l'outil mette sur la même prise deux éléments diamétralement opposés sur la scène, l'utilisateur peut définir des groupes. Pour cela, il sélectionne les éléments à grouper (petit éclair), fait un clic-droit, et sélectionne << grouper >>. Un numéro de groupe apparaît alors à côté de l'éclair présent sur les éléments nécéssitant une alimentation électrique.
+
+## Onglet << Plans >>
+
+![Design de l'onglet << Plans >>](design_plans.png)
+
+Les plans sont calculés automatiquement.
+
+Les plans de câblage pour les signaux sont directement déduits des câblages faits par l'utilisateur.
+
+Les plans de câblage pour l'électricité sont calculés à partir de la consommation électrique des éléments et des groupes créés par l'utilisateur. L'algorithme minimise la puissance tirée sur chaque phase.
+
+## Onglet << Données techniques >>
+
+![Design de l'onglet << Données techniques >>](design_donnees.png)
+
+Les données techniques pour la configuration des processeurs sont calculées automatiquement à partir des amplificateurs et enceintes utilés.
+
+# Outil d'interfaçage entre console son et logiciel lumière
+
+Cet outil sera fait s'il reste du temps, ce qui semble peu probable. Ainsi, il est ici moins détaillé.
+
+L'objectif de cet outil sera d'utiliser une console son (type Behringer X32 / Midas M32) comme contrôleur d'un logiciel lumière (Obsidian Onyx). CAn7 dispose de consoles lumières, mais les consoles son disposent de nombreux *faders* (potentiomètres linéaires) qui on aussi l'avantage d'être motorisés. L'avantage à une telle utilisation se trouve donc dans un but d'éclairage artistique.
+
+Ces deux terminaux fournissent une interface OSC (Open Sound Control), un protocole de transmission de données par TCP ou UDP qui vise à améliorer l'ancien système MIDI.
+
+L'interface permettra de lier une commande sur la console son à un contrôle sur le logiciel lumière. Il y aura notamment deux moyens de le faire :
+
+Une vue << réelle >> : on a la console son qui s'affiche comme en vrai, on clique sur une de ses commandes, et on y applique des contrôles pour le logiciel lumière
+
+![Design de la vue << réelle >>](design_reelle.png)
+
+Une vue << tableau >> : on a un tableau à deux colonnes, une avec les commandes de la console son, et une avec les contrôles respectivement activés
+
+![Design de la vue << tableau >>](design_tableau.png)
+
+Il y aura aussi possibilité de sauvegarder et ré-importer une << scène >>, *i.e.* l'ensemble des connexions réalisés entre la console et le logiciel. Deux exports seront aussi possible : un pour l'outil, et un en version PDF lisible.

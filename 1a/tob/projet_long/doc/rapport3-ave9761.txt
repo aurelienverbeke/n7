@@ -1,0 +1,26 @@
+---
+title: "Rapport itération 3 Aurélien"
+author: 
+- Aurélien VERBEKE
+date: 26 Mai 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/rapport3-ave9761.pdf rapport3-ave9761.txt
+~~~
+
+\ 
+
+\ 
+
+Cette troisième itération a surtout servi à préparer la fin du projet. L’objectif n’était plus d’ajouter de nouvelles fonctionnalités, mais de terminer ce qui était commencé, corriger les derniers problèmes et tout mettre en ordre pour la livraison finale.
+
+En tant que SCRUM Master, j’ai aidé l’équipe à se concentrer sur les tâches importantes de cette dernière phase : rédiger le rapport général, créer le manuel utilisateur, et préparer la présentation orale. On a réparti le travail pour que chacun participe, et j’ai veillé à ce que tout avance correctement. J’ai aussi essayé de faire en sorte que les documents soient clairs, complets et cohérents.
+
+En parallèle, on a fait une dernière revue du projet pour corriger les bugs restants, tester les fonctionnalités, améliorer un peu l’interface et nettoyer le code. J’ai encouragé l’équipe à éviter de commencer de nouvelles idées à la dernière minute, pour qu’on puisse se concentrer sur la finition.
+
+On a continué à faire des points réguliers pour suivre l’avancement, ajuster les priorités, et s’assurer que tout le monde sache quoi faire. Même si cette itération a été moins tournée vers le développement pur, elle a été importante pour bien conclure le projet.

@@ -1,0 +1,30 @@
+1.1
+La specification est destinee a l'utilisateur du module, on la met dans les fichiers de specification du module
+Les specifications dans le corps du module sont internes a celui-ci
+
+1.2
+Dans la specification des fonctions (y compris pre/post condition)
+
+1.3
+Il y a le mot-cle "generic" en en-tete de module
+Les parametres de genericite sont : capacite de la pile / type des elements dans la pile
+Il faut donc l'instancier avec ses parametres de genericite
+Exemple :
+	package Pile_Entier is
+		new Pile(Capacite => 12, T_Element => Integer);
+	use Pile_Entier;
+
+1.4
+Dans piles.adb
+
+1.5
+Un meme nom designe plusieurs fonctions
+La bonne est utilisee en fonction des parametres qu'on lui passe
+
+1.6
+On veut pouvoir afficher de differentes facons
+Et l'affichage ne sera pas le meme en fonction du type des elements de la pile
+
+1.7
+La surcharge fait que cela fonctionne
+En cas de conflit, on precede l'identificateur par le nom du module

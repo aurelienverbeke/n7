@@ -1,0 +1,97 @@
+---
+title: "Manuel utilisateur itération 3"
+author: 
+- Amir Sif Eddine BERSALI
+- Aurélien VERBEKE
+- Nahel POLAERT
+- Saad BENJELLOUN HARZIMI
+- Thomas RODRIGUES--LARCHER
+- Yan RABEFANIRAKA
+date: 26 Mai 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/manuel-utilisateur3.pdf manuel-utilisateur3.txt
+~~~
+
+# Introduction
+
+Ce manuel a pour but de présenter le fonctionnement de l'application développée dans le cadre des itérations 1,2 et 3.
+Il décrit brièvement les classes principales, les étapes pour utiliser l'application et les instructions pour intéragir avec l’interface.
+
+# Prérequis
+
+- Java et Maven installés
+- Installer les dependances avec `clean_install.sh`
+- Compiler avec `compiler.sh`
+- Un fichier base de données doit être placé dans le répertoire de travail.
+
+# Relations entre les classes du projet
+
+Le projet comporte une partie interface utilisateur composée de la classe ApplicationFenetre.
+On peut lancer l'interface avec la commande `./lancer.sh ui.ApplicationFenetre`.
+Cette interface communique avec les classes de *back* Catalogue, Equipement et BaseDonnees à l'aide de l'attribut catalogue.
+
+Se référer à la Javadoc pour plus d'informations sur les classes et méthodes.
+
+# Manipulation des onglets
+
+La gestion des onglets s’effectue via le bouton « Fenêtre ». En cliquant dessus, une liste déroulante affiche les trois onglets disponibles : Dessin, Plans, et Données techniques.
+Il est alors possible de sélectionner les onglets que l’on souhaite afficher en les cochant. Par ailleurs, la barre d’onglets prend en charge le défilement horizontal, permettant de naviguer facilement lorsque tous les onglets ne sont pas visibles simultanément.
+
+# Utilisation du catalogue
+
+**Où trouver le catalogue ?** 
+
+Sur l'interface visuelle on peut observer le catalogue d'équipements sur la droite de l'onglet 'dessin'.
+On peut afficher le contenu du catalogue en déroulant les différents menus. Un menu correspond à une catégorie d'équipement.
+
+**Sélectionner un équipement. (1)** 
+
+Pour sélectionner un équipement dans le catalogue il faut qu'un menu soit ouvert et cliquer sur l'équipement.
+Cliquer autre part sur la page ne désactive pas la sélection de l'équipement. Pour annuler une sélection, il faut fermer le menu déroulant.
+
+**Modifier le catalogue.**
+
+Les fonctionnalités du projet sont principalement dans la classe Catalogue : ajouter, modifier, supprimer un équipement du catalogue.
+On fait appel à ses fonctionnalités en appuyant sur les boutons correspondant qui se trouvent au dessus du menu déroulant.
+Lorsqu'on ajoute ou supprime un équipement, l'action se répercute directement sur le catalogue déroulant.
+
+Pour supprimer ou modifier un équipement, il faut le sélectionner dans le menu déroulant. Si aucun n'est sélectionné, un message
+d'erreur s'affiche. 
+
+Pour ajouter ou modifier un équipement, il faut remplir tous les champs un par un en respectant le type de donnée demandé.
+Sinon, l'équipement ne s'ajoutera pas.
+
+# Utilisation de l'interface de dessin
+
+**Sélectionner un équipement. (2)** 
+
+Attention, un équipement n'est plus sélectionné lorsqu'on ferme le menu déroulant de sa catégorie.
+Il reste sélectionné tant qu'on ne clique pas sur un autre équipement et qu'on ne ferme pas le menu. 
+
+**Dessiner un équipement** 
+
+L'application propose de créer son dessin à partir d'équipements et de cables.
+Pour déposer un équipement il faut qu'il soit sélectionné. Cliquer ensuite sur le dessin pour l'afficher.
+
+Un équipement posé sur le dessin peut être en mode sélection en cliquant dessus. On voit alors apparaître un contour.
+On peut alors le supprimer du dessin ou le relier à un autre équipement avec un cable.
+
+**Supprimer un équipement du dessin**
+
+Lorsqu'un équipement dessiné est en mode sélection, appuyer sur le touche "suppr" du clavier pour l'effacer.
+
+**Relier deux équipements sur le dessin**
+
+Pour relier deux équipements il faut que le premier soit en mode sélection. On le relie au deuxième en cliquant sur un autre équipement.
+Un fil rouge apparaît. Ce fil peut être supprimé en cliquant dessus.
+
+
+
+
+

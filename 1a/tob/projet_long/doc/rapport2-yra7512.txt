@@ -1,0 +1,33 @@
+---
+title: "Rapport itération 2 Yan"
+author: 
+- Yan Rabefaniraka
+date: 12 Mai 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+```
+pandoc -o ../livrables/rapport2-yra7512.pdf rapport2-yra7512.txt
+```
+
+# Compréhension du code / modèle des camarades
+
+Comme j'ai pris du retard sur le premier sprint, mes camarades ont beaucoup avancé sans moi pendant les quelques jours de mes révisions. J'ai donc eu un peu de mal à m'adapter et comprendre en détail toutes les classes. C'est ainsi que je me suis attelé durant le long week-end du $1^{er}$ à lire et essayer de comprendre toutes les classes déjà présentes.
+
+# Mouse panning
+
+Nous nous sommes confiés des tâches plus ou moins courtes pour ce nouveau sprint: le mien était de permettre de se déplacer à la souris sur l'onglet de dessin, à l'aide du "*mouse dragging*". Cela m'a demandé de regarder les classes JavaFX utilisées et de tester des techniques, dont certaines trouvées sur Internet pour translater le contenu d'un objet *Pane* tout en gardant sa position. Cela ne correspondait pas exactement à ce qu'on cherchait donc j'ai un peu plus exploré la documentation JavaFX pour trouver qu'une classe *ScrollPane* existe et permet d'inclure un *scroll* à la molette de souris, ou directement au **glisser de souris** comme ce qu'on souhaite. Pour cela il suffit de définir l'attribut *pannable* du panneau à *true* pour activer par défaut cette fonctionnalité. Ainsi, ce n'était pas une implémentation très demandante en code puisqu'il suffisait grossièrement de changer la classe de notre panneau de dessin et de redéfinir la valeur de l'un de ses attributs.
+
+Malheureusement, nous n'avons pas encore de fonctionnalité de dessin implémenté pour permettre de vérifier si notre *mouse panning* fonctionne comme attendu, mais le curseur lui se change bel et bien en main serrée quand on maintient le clic de la souris, ce qui est bon signe.
+
+# User Stories validées
+
+- Se déplacer sur le dessin.
+- Utiliser un outil de gestion du catalogue visuel (**abandonnée pour une version intégrée à l'UI.**).
+
+# User Stories à venir
+
+- A réfléchir avec l'équipe.

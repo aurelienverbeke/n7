@@ -1,0 +1,18 @@
+---
+title: "Rapport itération 2 Nahel"
+author: 
+- Nahel POLAERT
+date: 11 Mai 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/rapport2-npt2886.pdf rapport2-npt2886.txt
+~~~
+
+# UI
+
+J'ai principalement fait l'interface utilisateur : le CSS, l'affichage du catalogue, les boutons de modification, les onglets et réaranger la structure globale du code de la fonction main.

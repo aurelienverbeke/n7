@@ -1,0 +1,170 @@
+package fr.can7.outil;
+
+import fr.can7.outil.catalogue.*;
+import fr.can7.outil.exceptions.*;
+import javax.json.*;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+
+import java.util.*;
+
+/**
+ * Classe de test en mode textuel pour interagir avec le catalogue d'équipements.
+ * Permet d'ajouter, supprimer, et afficher les équipements via un menu simple.
+ */
+public class TestTextuel {
+
+	static BaseDonnees bdd;
+
+	/**
+	 * Méthode principale du programme.
+	 * Initialise le catalogue, affiche le menu, et gère les actions de l'utilisateur.
+	 * @param args arguments de la ligne de commande (non utilisés ici)
+	 */
+	public static void main(String[] args) {
+		Scanner scanner = new Scanner(System.in);
+
+		// Initialisation de la base de données et du catalogue		
+		BaseDonnees.ouvrir("./bdd.json"); 
+		Catalogue catalogue = new Catalogue();
+
+		int choix;
+
+		do {
+			afficherMenu();
+			System.out.print("Votre choix : ");
+			choix = scanner.nextInt();
+			scanner.nextLine(); // pour consommer le retour à la ligne
+
+			switch (choix) {
+				case 1:
+					listerEquipements(catalogue);
+					break;
+				case 2:
+					ajouterEquipement(catalogue, scanner);
+					break;
+				case 3:
+					supprimerEquipement(catalogue, scanner);
+					break;
+				case 4:
+					System.out.println("Fermeture du programme.");
+					break;
+				default:
+					System.out.println("Choix invalide.");
+			}
+
+		} while (choix != 4);
+
+		scanner.close();
+	}
+	/**
+	 * Affiche le menu principal du catalogue
+	 */
+	private static void afficherMenu() {
+		System.out.println("\n=== Menu Catalogue ===");
+		System.out.println("1. Lister les équipements");
+		System.out.println("2. Ajouter un équipement");
+		System.out.println("3. Supprimer un équipement");
+		System.out.println("4. Quitter");
+	}
+	/**
+	 * Liste les équipements du catalogue
+	 * @param catalogue le catalogue à afficher
+	 */
+	private static void listerEquipements(Catalogue catalogue) {
+		System.out.println(catalogue);
+	}
+	/**
+	 * Ajoute un équipement au catalogue
+	 * et on demande à l'utilisateur les détails de l'équipement à ajouter
+	 * @param catalogue le catalogue dans lequel ajouter l'équipement
+	 * @param scanner le scanner pour lire les entrées utilisateur
+	 * 
+	 * @throws IdExistantException si l'ID de l'équipement existe déjà
+	 * @throws CategorieInexistanteException si la catégorie de l'équipement n'existe pas
+	 * @throws Exception si la forme de l'équipement n'est pas conforme
+	 */
+	private static void ajouterEquipement(Catalogue catalogue, Scanner scanner) {
+		try {
+			System.out.print("Catégorie (ex: lumieres) : ");
+			String categorie = scanner.nextLine();
+
+			JsonObjectBuilder builder = Json.createObjectBuilder();
+			// 1er test
+			// generation d'un ID unique
+			builder.add("id", UUID.randomUUID().toString());
+			// ajout du nom et de la description
+			builder.add("nom", "Equipement Test");
+			builder.add("description", "Ajouté via TestTextuel");
+			builder.add("image", ""); // à revoir
+
+			// 2eme test: exemple simple pour "lumieres"
+			if (categorie.equals("lumieres")) {
+				builder.add("alim", "PowerCon");
+				builder.add("in3", true);
+				builder.add("in5", false);
+				builder.add("out3", true);
+				builder.add("out5", false);
+				builder.add("nb_adresses_dmx", 20);
+				builder.add("puissance", 300);
+			}
+
+			JsonObject equipementJson = builder.build();
+			Equipement equipement = new Equipement((ObjectNode) new ObjectMapper().readTree(""), categorie);
+
+			catalogue.ajouter(equipement);
+
+			System.out.println("Équipement ajouté avec succès.");
+		// on lève une exception si l'ID existe déjà
+		} catch (IdExistantException e) {
+			System.out.println("Erreur : L'ID existe déjà.");
+		// on lève une exception si la catégorie n'existe pas
+		//} catch (CategorieInexistanteException e) {
+		//	System.out.println("Erreur : La catégorie n'existe pas.");
+		// on lève une exception si la forme de l'équipement n'est pas conforme
+		} catch (Exception e) {
+			System.out.println("Erreur lors de l'ajout : " + e.getMessage());
+		}
+	}
+	/**
+	 * Supprime un équipement du catalogue
+	 * demande à l'utilisateur l'ID de l'équipement à supprimer
+	 * @param catalogue le catalogue dans lequel supprimer l'équipement
+	 * @param scanner le scanner pour lire les entrées utilisateur
+	 * 
+	 * @throws IdInexistantException si l'ID de l'équipement n'existe pas
+	 * @throws Exception si la catégorie de l'équipement n'existe pas
+	 */
+	private static void supprimerEquipement(Catalogue catalogue, Scanner scanner) {
+		try {
+			System.out.print("Catégorie de l'équipement : ");
+			String categorie = scanner.nextLine();
+
+			System.out.print("ID de l'équipement à supprimer : ");
+			String id = scanner.nextLine();
+
+			List<Equipement> liste = catalogue.getEquipements().get(categorie);
+
+			Equipement aSupprimer = null;
+			for (Equipement e : liste) {
+				if (e.getCaracteristiques().get("id").asText().equals(id)) {
+					aSupprimer = e;
+					break;
+				}
+			}
+
+			if (aSupprimer != null) {
+				catalogue.supprimer(aSupprimer);
+				System.out.println("Équipement supprimé avec succès.");
+			} else {
+				System.out.println("Aucun équipement trouvé avec cet ID.");
+			}
+
+		} catch (IdInexistantException e) {
+			System.out.println("Erreur : L'ID n'existe pas.");
+		} catch (Exception e) {
+			System.out.println("Erreur : " + e.getMessage());
+		}
+	}
+}

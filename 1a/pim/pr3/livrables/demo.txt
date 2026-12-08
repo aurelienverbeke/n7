@@ -1,0 +1,17 @@
+On se sert d'un script bash qu'on déclenche au fur et à mesure (voir tester_pour_demo.sh).
+
+Etapes :
+- Compilation
+- Tests unitaires
+    - Arbre Huffman
+    - Utils : Afficher_Caractere
+    - Utils : Ecrire_Bits_8
+    - Utils : Lire_Bit
+    - Utils : Ecrire_Structure_Arbre
+    - Utils : Ecrire_Code
+    - Utils : Lire arguments
+- Tests automatiques
+    - Fichier vide
+    - Fichier contenant un seul caractère répété plusieurs fois
+    - Fichiers aléatoires
+    - Tests sur fichiers PDF, texte, image et audio

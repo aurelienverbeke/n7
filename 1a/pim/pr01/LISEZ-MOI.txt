@@ -1,0 +1,113 @@
+--------------------------------------------------------------------------------
+Nom       : VERBEKE
+Prénom    : Aurélien
+Groupe TP : G
+--------------------------------------------------------------------------------
+
+Consigne : Dans ce fichier, les « ... » indiquent les endroits à compléter.
+Il s'agit de remplacer les « ... » par votre texte.  Merci de laisser une
+ligne blanche avant.  Le texte déjà écrit doit être conservé !
+
+
+=====[ Temps passé ]============================================================
+
+Ces informations de temps sont demandées à titre indicatif et ne sont en
+aucun cas prises en compte dans la notation du projet.
+Il faut remplacer les ... par des nombres.
+
+* Temps passé sur la V1 : 7 heures 30 minutes
+* Temps passé sur la V2 : 0 heures 0 minutes
+
+Pour la V2 on ne tiendra pas compte du temps passé sur la V1.
+
+
+=====[ Tests ]==================================================================
+
+-- Expliquer en quelques phrases comment vous avez testé votre programme (et
+-- quels tests ont été réalisés).
+
+On commence par verifier que tout compile et que les entrees / sorties
+	verifient le format demande
+On verifie que tous les niveaux marchent, quand on commence ou quand on laisse
+	la machine commencer
+On teste tous les cas de l'arbitrage : nombre <=0, >3, >nombre_allumettes
+
+
+=====[ Difficultés ]============================================================
+
+-- Indiquer les difficultés rencontrées et les solutions apportées.
+
+Pas le droit d'utiliser des sous-programmes / de modifier les modules
+	-> pour l'arbitrage, il faut réagencer le code, mais cela devient moche
+		à mon goût (on imbrique beaucoup de choses)
+	-> pour la generation de nombre aleatoire, cela oblige a boucler peu
+		intelligemment jusqu'a obtenir que ce l'on cherche
+
+
+=====[ Remarques diverses ]=====================================================
+
+Remarque : Cette rubrique peut être vide.
+
+On aurait pu limiter la section d'arbitrage au joueur humain et aux mode
+distrait, mais on aurait ajoute du code et des structures de controle, sans
+que cela ameliore significativement l'efficacite temporelle du code
+
+
+=====[ Questions ]==============================================================
+
+-- Dans cette partie, on ne demande pas de modifier le programme écrit.  On
+-- doit expliquer de manière précise et concise ce qu'il faudrait faire pour
+-- prendre en compte les évolutions demandées.
+
+Q1 : Quand on demande le niveau de jeu de l'ordinateur, on veut pouvoir
+répondre « distrait », « naïf », « rapide », etc.  On remarque que le premier
+caractère correspond bien à la lettre à taper pour le niveau considéré.
+Est-ce possible dans votre programme ?  Dans la négative, comment le modifier
+pour que ce soit possible ?
+
+On ne lit deja que le premier caractere de la phrase entree
+
+
+Q2 : Quelles modifications faut-il apporter au programme pour avoir des
+allumettes représentées par 4 barres verticales (et non 3).
+
+On modifie la constante NOMBRE_LIGNES_AFFICHAGE_ALLUMETTES
+
+
+Q3 : Quelles modifications faut-il apporter au programme pour afficher les
+allumettes groupées par 4 (et non par 5).
+
+On modifie la constante TAILLE_GROUPE_AFFICHAGE_ALLUMETTES
+
+
+Q4 : Quand l'utilisateur choisit le niveau de jeu, on veut qu'il puisse aussi
+donner un chiffre (0 pour distrait, 1 pour naïf, 2 pour rapide et 3 pour
+expert).  Quelles modifications faut-il apporter au programme ?
+
+Dans le case de selection de niveau, on ajoute respectivement '0', '1', '2'
+comme choix possibles pour les niveaux naif, distrait et rapide
+
+
+Q5 : On veut ajouter un nouveau mode de jeu pour la machine. Par exemple, un
+mode « lent » où l'ordinateur prend toujours une seule allumette.  Quelles
+modifications faut-il apporter au programme ?
+
+Il faut :
+- modifier le type Niveaux_Machine en ajoutant le mode souhaite
+- ajouter un choix dans la lecture du niveau
+- implementer le mode de jeu dans la partie ou on fait jouer la machine
+
+
+Q6 : On veut que l'utilisateur puisse abandonner la partie en donnant un
+nombre d'allumettes strictement négatif.  Quelles modifications faut-il faire
+sur le programme ?
+
+On pourrait ajouter un booleen Partie_Abandonnee initialement faux
+Il servirait de condition de sortie de la boucle loop principale
+	(on l'ajouterait alors avec un or)
+Si on lit un nombre negatif, on le passe a vrai
+Dans le cas ou il est vrai, on peut aussi sauter l'arbitrage
+	et l'inversion du joueur
+
+
+--------------------------------------------------------------------------------

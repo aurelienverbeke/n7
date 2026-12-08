@@ -1,0 +1,595 @@
+%lualatex -synctex=1 -interaction=nonstopmode -shell-escape %.tex|biber %|lualatex -synctex=1 -interaction=nonstopmode -shell-escape %.tex|lualatex -synctex=1 -interaction=nonstopmode -shell-escape %.tex
+
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{minted}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{comment}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{moresize}
+\usepackage{titletoc,tocloft}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{pifont}
+\usepackage{multirow}
+\usepackage{tabularray}
+\usepackage[backend=biber, sorting=none, style=numeric]{biblatex}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{tabto}
+
+
+
+
+
+\usetikzlibrary {graphs,graphdrawing,mindmap}
+\usegdlibrary {trees, layered}
+
+\addto{\bibsetup}{\sloppy}
+\addbibresource{references.bib}
+
+\hypersetup{
+    pdftitle={Rapport PIM PR3},
+    pdfauthor={CHAQUIR Sami and VERBEKE Aurélien}
+}
+
+\setcounter{tocdepth}{3} % dans la table des matières, on s'arrête aux sous-sous-sections
+
+\definecolor{couleur_fond_code_fonce}{HTML}{272822}
+\definecolor{couleur_fond_code_clair}{HTML}{D3D3D3}
+
+\newminted{ada}{autogobble, samepage, bgcolor=couleur_fond_code_fonce, style=monokai}
+\newminted{bash}{autogobble, bgcolor=couleur_fond_code_clair, style=emacs}
+
+\DefTblrTemplate{contfoot-text}{default}{Suite en page suivante}
+\DefTblrTemplate{conthead-text}{default}{(suite)}
+\DefTblrTemplate{caption-tag}{default}{\textsc{Table}\hspace{0.15cm}\thetable}
+\DefTblrTemplate{caption-sep}{default}{\hspace{0.1cm}--\hspace{0.1cm}}
+
+
+
+
+
+\begin{document}
+
+\begin{center}
+    \huge{\textbf{\textsc{Rapport}}}
+
+    \Large{\textbf{\textsc{Programmation impérative}}}
+
+    \Large{\textbf{\textsc{Projet 3 --- Codage de Huffman}}}
+
+    \vspace{1cm}
+
+    Sami CHAQUIR --- Aurélien VERBEKE
+
+    \vspace{0.5cm}
+
+    \small{Année 2024 -- 2025}
+\end{center}
+
+\vfill
+
+\renewcommand{\contentsname}{\hfill \Huge \textbf{TABLE DES MATIERES} \hfill}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+\tableofcontents
+
+\vfill
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=2cm]{logo_n7.png}
+\end{figure}
+
+
+
+
+
+\newpage
+\section{Introduction}
+
+Ce rapport porte sur le développement d'un programme de codage / décodage de fichiers à l'aide de la méthode de Huffman.
+
+Il justifiera les choix effectués tout au long de la phase de développement, détaillera les tests et expliquera l'organisation mise en place pour parvenir à l'objectif fixé.
+
+\bigskip
+
+Il a toujours été nécessaire de pouvoir compresser de l'information, que ce soit pour faciliter son transport ou son stockage.
+
+Nous nous intéresserons dans ce rapport à la fabrication d'un programme de compression / décompression sans perte, c'est-à-dire qui permet de récupérer après décompression toutes les informations dont on disposait avant la compression.
+
+A ces fins, nous utiliserons l'algorithme de Huffman, proposé par David Albert Huffman en 1952.
+
+Celui-ci est un codage statistique qui s'appuie sur les occurrences d'apparence de chaque objet dans le fichier à compresser. Il codera donc un objet récurrent avec moins de bits qu'un objet rare.
+
+
+
+
+
+\newpage
+\section{Architecture de l'application}
+
+\subsection{Architecture générale}
+
+On fournit deux programmes \texttt{Compresser} et \texttt{Decompresser} utilisant le codage de Huffman.
+
+\textbf{Ces programmes fonctionnent sur tous les fichiers (texte, audio, pdf...), ceux-ci étant lus de manière binaire, sans considération des types contenus.}
+
+\bigskip
+
+Les programmes de compression et décompression sont architecturés autour de deux modules :
+\begin{itemize}
+    \item \texttt{P\_Arbre\_Huffman} : gestion des arbres de Huffman
+    \item \texttt{Utils} : fonctions utilisées par les programmes de compression et décompression. On intègre volontairement ces fonctions dans un module pour pouvoir les tester, même s'il n'y a pas volonté à pouvoir les réutiliser dans un autre programme.
+\end{itemize}
+
+Nous disposons aussi de procédures de test. Celles-ci sont détaillées dans la partie \hyperref[section:tests]{Tests}.
+
+\bigskip
+
+\begin{comment}
+\begin{center}
+    \begin{tikzpicture}[outer sep=0pt]
+        \node (arbre) at (0,0) [circle,minimum size=4cm,fill,draw,thick,blue!50,text=black] {P\_Arbre\_Huffman};
+        \node (utils) at (6, 0) [circle,minimum size=2cm,fill,draw,thick,green!50!black!50,text=black] {Utils};
+        \node (comp) at (10, 3) [circle,minimum size=3cm,fill,draw,thick,orange!50,text=black] {Compresser};
+        \node (decomp) at (10, -3) [circle,minimum size=3cm,fill,draw,thick,orange!50,text=black] {Decompresser};
+        
+    
+        \path (arbre) to[circle connection bar switch color=from (blue!50) to (green!50!black!50)] (utils);
+        \path (utils) to[circle connection bar switch color=from (green!50!black!50) to (orange!50)] (comp);
+        \path (utils) to[circle connection bar switch color=from (green!50!black!50) to (orange!50)] (decomp);
+        \path (arbre) to[circle connection bar switch color=from (blue!50) to (orange!50)] (comp);
+        \path (arbre) to[circle connection bar switch color=from (blue!50) to (orange!50)] (decomp);
+    \end{tikzpicture}
+\end{center}
+\end{comment}
+
+\subsection{Modules Ada utilisés}
+
+\noindent Le projet utilise plusieurs modules Ada. En voici une liste exhaustive.
+
+\bigskip
+\noindent \texttt{Interfaces}\\
+Propose des types entiers fixes (signés ou non signés et de longueur connue), ainsi que des fonctions de manipulation de ces types (shift gauche, shift droit, rotation...).\\
+Les types sont définis comme suit \cite{ref:adadoc} :
+
+\vspace*{-0.3cm}
+\begin{adacode}
+    type Integer_n is range -2**(n-1) .. 2**(n-1) - 1;  --2's complement
+    type Unsigned_n is mod 2**n;
+\end{adacode}
+
+\vspace*{-0.3cm}
+\noindent Un octet sera donc représenté par un \texttt{Unsigned\_8}.
+
+\bigskip
+\noindent \texttt{Ada.Command\_Line}\\
+Récupération des arguments passés aux programmes lors de leur lancement.
+
+\bigskip
+\noindent \texttt{Ada.Direct\_IO}\\
+Lecture et écriture de fichiers avec accès à n'importe quel octet (non séquentiel). On l'applique au type \texttt{Unsigned\_8} (octets).
+
+\bigskip
+\noindent \texttt{Ada.Unchecked\_Deallocation}\\
+Libération de la mémoire allouée manuellement.
+
+\bigskip
+\noindent \texttt{Ada.Text\_IO} \tab \texttt{Ada.Text\_IO.Unbounded\_IO}\\
+\noindent \texttt{Ada.Integer\_Text\_IO} \tab \texttt{Ada.Text\_IO.Modular\_Text\_IO}\\
+Affichage des différents types dans le terminal.
+
+\bigskip
+\noindent \texttt{Ada.Strings.Unbounded}\\
+Utilisation de chaînes de caractères de longueur variable.
+
+\bigskip
+\noindent \texttt{Ada.IO\_Exceptions}\\
+Gestion des exceptions internes à Ada.
+
+\subsection{Types}
+
+\paragraph{Arbre de Huffman}
+
+Un arbre de Huffman codant \(n\) valeurs a une profondeur maximale dans le pire des cas de \(n-1\) (on définit la profondeur par le nombre de branches empruntées).
+
+\medskip
+\noindent
+Exemple pour 8 valeurs \(\{a, b, c, d, e, f, g, h\}\) :
+\medskip
+
+\begin{center}
+    \begin{tikzpicture} [mark/.style={fill=black!50}, mark/.default=]
+    \graph [trie, layered layout, nodes={circle,draw}, edges={nodes={inner sep=1pt, anchor=mid}}]
+        {
+            127 -- {
+                64[label=250:h, mark],
+                63 -- {
+                    32[label=250:g, mark],
+                    31 -- {
+                        16[label=250:f, mark],
+                        15 -- {
+                            8[label=250:e, mark],
+                            7 -- {
+                                4[label=250:d, mark],
+                                3 -- {
+                                    2[label=250:c, mark],
+                                    1 -- {
+                                        1[label=250:b, mark],
+                                        0[label=below:a, mark]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    \end{tikzpicture}
+\end{center}
+
+Pour coder l'arbre de Huffman, on choisit naturellement d'utiliser une liste chaînée, ici triplement même. Cela permet d'avoir une gestion dynamique de l'arbre lors de sa construction et de créer un lien logique entre les n\oe uds de l'arbre.
+
+L'ajout d'un pointeur vers le n\oe ud parent en plus des deux autres pointant vers les deux fils gauche et droit permet de ne pas avoir à stocker le n\oe ud d'où on vient lors du parcours de l'arbre.
+
+Enfin, on fait le choix de tout le temps stocker le poids du n\oe ud, bien que l'on ne s'en serve pas dans \texttt{Decompresser}. Cela permet de ne pas avoir à faire de dérivation de module et ne représente pas une quantité importante de mémoire occupée (\(\approx 1\text{ko}\)).
+
+\begin{adacode}
+    -- Represente un noeud
+    type T_Noeud is record
+        Valeur : Integer_16;
+        Poids : Unsigned_32;
+        Parent : T_Arbre_Huffman;
+        Fils_Gauche : T_Arbre_Huffman;
+        Fils_Droit : T_Arbre_Huffman;
+    end record;
+    
+    -- Pointeur sur noeud
+    type T_Arbre_Huffman is access T_Noeud;
+\end{adacode}
+
+\paragraph{Comptage des occurrences}
+
+Pour compter les occurrences, on utilise un tableau de taille 256 avec des indices démarrant à 0, soit toutes les valeurs que peuvent prendre un octet.
+
+La valeur de chaque case du tableau sera donc l'occurrence de l'octet désigné par l'indice de la case. Pour se donner de la marge, on stocke l'occurrence sur un entier non signé de 4 octets.
+
+\begin{adacode}
+    type T_Tableau_Occurrences
+        is array (Unsigned_8(0)..Unsigned_8(255)) of Unsigned_32;
+\end{adacode}
+
+\paragraph{Création de l'arbre de Huffman}
+
+On va créer l'arbre de Huffman en groupant les feuilles entre elles petit à petit. Le tableau contiendra donc les racines de chaque arbre.
+
+On partira donc d'un maximum de 256 feuilles pour arriver à une seule. On stocke donc sa capacité sur 2 octets non signés.
+
+\begin{adacode}
+    type T_Tableau_Creation_Arbre_Interne
+        is array (Unsigned_16(0)..Unsigned_16(256)) of T_Arbre_Huffman;
+    
+    type T_Tableau_Creation_Arbre is record
+        Elements : T_Tableau_Creation_Arbre_Interne;
+        Nb_Elements : Unsigned_16;
+    end record;
+\end{adacode}
+
+\paragraph{Table de Huffman}
+
+La table de Huffman fera correspondre un octet dans le fichier à compresser (ou -1 pour le marqueur de fin de fichier) à son code dans le futur fichier compressé.
+
+On y stocke donc dans chaque case la valeur à coder, son code, et le nombre de bits de \texttt{Code} qui sont utilisés pour le codage (le code est calé à gauche dans \texttt{Code}).
+
+\begin{adacode}
+    type T_Tableau_Code is array (Unsigned_8(0)..Unsigned_8(31)) of Unsigned_8;
+
+    type T_Element_Table_Huffman is record
+        Valeur : Integer_16;
+        Code : T_Tableau_Code;
+        Nb_Bits_Code : Unsigned_16;
+    end record;
+
+    type T_Table_Huffman_Tableau
+        is array (Unsigned_16(0)..Unsigned_16(256)) of T_Element_Table_Huffman;
+
+    type T_Table_Huffman is record
+        Elements : T_Table_Huffman_Tableau;
+        Nb_Elements : Unsigned_16;
+    end record;
+\end{adacode}
+
+\subsection{Algorithmes et choix de programmation}
+
+\paragraph{Structure du fichier compressé}
+La structure du fichier compressé est la suivante :
+\begin{itemize}
+	\item Entier non signé 16 bits (convention big-endian) : indice du marqueur de fin des données dans la liste des octets codés.
+	\item Liste d'entiers non signés 8 bits : liste des octets codés. Le dernier octet est répété deux fois.
+	\item Liste de bits pour la structure de l'arbre calculée par un parcours infixe (0 = on descend à gauche, 1 = on rencontre une feuille).
+	\item Liste de bits pour les codages de chaque octet du fichier initial.
+	\item Marqueur de fin de données
+	\item Si le dernier octet n'est pas rempli, on le remplit avec des 0.
+\end{itemize}
+
+\paragraph{Octet tampon}
+Dans les étapes de compression ou décompression, nous sommes amenés à vouloir lire ou écrire des bits 1 par 1 ou par groupes, mais pas constamment par groupes de 8 représentant donc un octet.
+
+Une première solution consisterait en conserver la position de la tête de lecture / écriture du fichier, et aller chercher ou écrire le bit au bon endroit à chaque fois. Cela impose cependant de garder en mémoire la position de la tête de lecture et l'indice du bit lu (entre 1 et 8). De plus, on fait beaucoup de lectures / écritures avec le fichier.
+
+Une meilleure solution est donc d'utiliser un octet dit tampon. Pour la lecture, on lit octet par octet, et si on veut lire un bit, on va le chercher dans l'octet tampon. Si on a déjà lu tous les bits de l'octet tampon, on lit un autre octet à partir du fichier. Pour l'écriture, on écrit bit à bit dans l'octet tampon. Quand il est plein, on l'écrit dans le fichier et on le vide. Nous avons alors simplement à conserver l'octet tampon, et le nombre de bits qui sont occupés dans ce dernier.
+
+\paragraph{Table de Huffman à partir de l'arbre (\texttt{Creer\_Table\_Huffman})}
+On crée la table de manière récursive par lecture de l'arbre : 0 quand on va à gauche, 1 quand on va à droite. La variable de récursion est la liste de bits correspondant au parcours, que l'on complète à chaque itération. Quand on atteint une feuille, le n\oe ud correspond à un octet du fichier initial à coder. On l'ajoute donc à la table avec son code obtenu par récursion.
+
+\paragraph{Ecriture de bits dans un fichier (\texttt{Ecrire\_Bits\_8})}
+On écrit une fonction qui est capable d'écrire un maximum de 8 bits. Elle utilise le principe d'octet tampon évoqué plus haut. Il y a alors trois cas à séparer :
+\begin{itemize}
+	\item Il y a assez de place dans l'octet tampon, et il reste des bits libres à la fin : on y ajoute simplement les bits
+	\item Il y a juste assez de place dans l'octet tampon, et il est complet à la fin : on y ajoute les bits, on l'écrit dans le fichier et on le vide
+	\item Il n'y a pas assez de place dans l'octet tampon : on y ajoute un maximum de bits, on l'écrit dans le fichier, on le vide et on y ajoute les bits restants
+\end{itemize}
+
+\paragraph{Structure de l'arbre (\texttt{Ecrire\_Structure\_Arbre})}
+La structure de l'arbre est calculée par parcours infixe de celui-ci : on visite le fils gauche, puis le n\oe ud lui-même, puis le fis droit. La fonction implémentée est donc récursive sur un n\oe ud de l'arbre de Huffman. Si on est sur une feuille, on écrit le bit 1 dans le fichier. Sinon, on écrit 0 dans le fichier (on se prépare à descendre à gauche) et on rappelle la fonction sur le fils gauche, puis sur le fils droit.
+
+\paragraph{Ecriture dans le fichier compressé d'un octet codé (\texttt{Ecrire\_Code})}
+On commence par chercher le code correspondant à l'octet à coder. Celui-ci contient de 1 à 256 bits. On écrit ensuite tous les octets du code qui sont remplis, puis le dernier non rempli s'il existe.
+
+\paragraph{Compression}
+\begin{enumerate}
+	\item Lecture des arguments passés en ligne de commande pour connaître le fichier qu'il faut compresser, et savoir si on se place en mode bavard ou silencieux
+	\item Calcul des occurrences de chaque octet dans le fichier d'origine en utilisant le type \texttt{T\_Tableau\_Occurrences}.
+	\item Calcul de l'arbre de Huffman à partir de ces occurrences. On commence par créer un n\oe ud pour chaque octet d'occurrence non nulle, ainsi qu'un pour le marqueur de fin de données (occurrence fixée à 0). Ensuite, on regroupe les deux n\oe uds de poids minimal sous un même parent, avec celui de poids le plus élevé à droite. On fait cela jusqu'à n'avoir plus qu'un seul n\oe ud, qui est alors la racine de l'arbre de Huffman.
+	\item Création de la table de Huffman à partir de l'arbre grâce à la fonction \texttt{Creer\_Table\_Huffman}.
+	\item Ecriture du fichier compressé. Vient d'abord l'indice du marqueur de fin de fichiers dans la liste des octets compressés, puis ces derniers, dont le dernier est doublé. On rajoute ensuite la structure de l'arbre à l'aide de \texttt{Ecrire\_Structure\_Arbre}. Enfin, on code tous les octets du fichier initial avec \texttt{Ecrire\_Code}, et on ajoute le marqueur de fin de fichier.
+	\item Fermeture de tous les fichiers ouverts et libération de la mémoire allouée manuellement.
+\end{enumerate}
+
+\paragraph{Décompression}
+\begin{enumerate}
+	\item Lecture des arguments passés en ligne de commande pour connaître le fichier qu'il faut compresser, et savoir si on se place en mode bavard ou silencieux
+	\item Création de l'arbre de Huffman. On lit les bits de structure de l'arbre. Si on a un 0, on crée un fils gauche et on y descend. Si on a un 1, on attribue le bon octet comme valeur au n\oe ud sur lequel on se trouve, on remonte jusqu'au prochain n\oe ud dont le fils droit est libre, et on y descend. On répète cela jusqu'à ce qu'on ne puisse plus remonter dans l'arbre. La construction est alors finie.
+	\item Décodage des octets. On lit les bits en avançant dans l'arbre à chaque fois (0 à gauche, 1 à droite). Quand on arrive sur une feuille, on écrit l'octet correspondant dans le fichier décompressé et on remonte à la racine de l'arbre. On répète ceci jusqu'à atteindre le marqueur de fin de fichier.
+	\item Fermeture de tous les fichiers ouverts et libération de la mémoire allouée manuellement.
+\end{enumerate}
+
+
+
+
+
+\newpage
+\section{Tests}
+\label{section:tests}
+
+Pour tous les tests, on s'assure à l'aide d'un outil comme \texttt{valgrind} qu'on ne génère pas de fuites mémoires. 
+
+\subsection{Modules}
+
+Pour les modules \texttt{Utils} et \texttt{P\_Arbre\_Huffman}, on fait des tests unitaires sur chaque fonction. On vérifie leur bon fonctionnement en écrivant dans le terminal ou dans un fichier binaire (cela dépend de la fonction testée), puis on analyse les résultats dans un script bash.
+
+On a en particulier les fichiers de test suivants :
+
+\bigskip
+\noindent \texttt{Test\_Arbre\_Huffman}\\
+Sert à tester le bon fonctionnement de l'implémentation de l'arbre de Huffman. On utilise toutes les fonctions pour initialiser l'arbre, le détruire (le désallouer), créer des noeuds, se déplacer dans l'arbre, modifier ou récupérer les propriétés des noeuds, afficher l'arbre... Finalement, on affiche l'arbre pour vérifier que toutes les actions se sont réalisées comme voulu.
+
+\bigskip
+\noindent \texttt{Test\_Utils\_Lancement\_Unique}\\
+Sert à tester le bon fonctionnement des fonctions de \texttt{Utils}. On le lance avec comme argument un numéro associé à la fonction à tester. Chaque fonction lit un fichier binaire, écrit un fichier binaire, ou affiche quelque chose dans le terminal. Les sorties sont évaluées par le script bash ou par l'utilisateur.
+
+\bigskip
+\noindent \texttt{Test\_Utils\_Lancements\_Multiples}\\
+Sert à tester la fonction \texttt{Lire\_Arguments} de \texttt{Utils}. Il est lancé plusieurs fois pour pouvoir tester sur plusieurs arguments.
+
+\subsection{Compression}
+
+Tester la compression complète est assez compliqué. Il faudrait refaire tous les arbres à la main.
+
+On s'assure donc simplement de la cohérence de l'arbre : un poids est la somme du poids des deux fils, et le fils droit a un poids plus élevé ou égal à celui du fils gauche.
+
+On vérifie aussi que la table correspond au parcours dans l'arbre.
+
+Enfin, on vérifie sur plusieurs fichiers courts que le codage fonctionne en analysant le binaire du fichier compressé (on utilise pour cela la commande Unix \texttt{xxd -b}).
+
+\subsection{Décompression et enchaînement compression - décompression}
+
+Une fois que l'on obtient un programme de décompression fonctionnel, il devient beaucoup plus facile de tester ce dernier, mais aussi celui de compression.
+
+Il suffit simplement de tester l'enchaînement compression - décompression sur une multitude de fichiers différents, et de vérifier que le fichier décompressé correspond au fichier initial.
+
+On fait pour cela un script bash qui effectue ce test sur :
+\noindent
+\begin{itemize}
+    \item Un fichier vide
+    \item Un fichier de taille aléatoire qui ne contient que des 'v'
+    \item Des fichiers aléatoires de taille aléatoire générés grâce au disque virtuel \texttt{/dev/urandom}
+    \item Des fichiers PDF, texte, image (\texttt{.png}) et audio (\texttt{.wav})
+\end{itemize}
+
+\bigskip
+\noindent
+Fichier bash simplifié :
+
+\begin{bashcode}
+    NB_TESTS=20
+    TAILLE_MAX=10000
+    
+    
+    function comparer {
+        ./build/compresser -s essai.bf
+        ./build/decompresser -s essai.bf.hff
+    
+        comparaison=$(cmp -b essai.bf essai.bf.hff.d | wc -l)
+    	
+        if [[ "$comparaison" == "0" ]]
+        then
+            echo "********** Test fichier $1 : OK **********"
+        else
+            echo "********** Test fichier $1 : ERREUR **********"
+        fi
+    	
+        rm -f essai*
+    }
+
+
+    # Fichier vide
+    touch essai.bf
+    comparer "vide"
+
+
+
+    # Fichier a valeur unique
+    taille=$(($RANDOM%($TAILLE_MAX+1)))
+    printf "v%.0s" $(seq $taille) > essai.bf
+
+    comparer "valeur unique"
+
+
+
+    # Fichiers aleatoires
+    for i in $(seq $NB_TESTS); do
+        taille=$(($RANDOM%($TAILLE_MAX+1)))
+        dd if=/dev/urandom of=essai.bf bs=1 count=$taille status='none'
+
+        comparer "aleatoire $i"
+    done
+    
+    
+    
+    # Fichier PDF
+    cp livrables/rapport.pdf essai.bf
+    comparer "PDF"
+
+\end{bashcode}
+
+
+
+
+
+\newpage
+\section{Organisation}
+
+\begin{table}[H]
+    \begin{tblr}{
+        colspec={|X[4,m,l]|X[7,m,l]|X[m,c]|X[m,c]|X[m,c]|X[m,c]|X[m,c]|X[m,c]|X[m,c]|X[m,c]|},
+        row{1} = {bg=azure4, fg=white, font=\sffamily},
+        row{2-3} = {bg=azure9, font=\sffamily},
+        row{4-Z} = {font=\ttfamily},
+        hlines
+        }
+        \SetCell[c=2]{c} Taches & & \SetCell[c=8]{c} Répartition & & & & & & \\
+        \SetCell[r=2]{c} Module & \SetCell[r=2]{c} Sous-programme & \SetCell[c=2]{c} Spécification & & \SetCell[c=2]{c} Codage & & \SetCell[c=2]{c} Test & & \SetCell[c=2]{c} Relecture & \\
+        & & \rotatebox{90}{Sami} & \rotatebox{90}{Aurélien} & \rotatebox{90}{Sami} & \rotatebox{90}{Aurélien} & \rotatebox{90}{Sami} & \rotatebox{90}{Aurélien} & \rotatebox{90}{Sami} & \rotatebox{90}{Aurélien} \\
+        Compresser & \textrm{Programme principal} & & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        Decompresser & \textrm{Programme principal} & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        \SetCell[r=8]{c} Utils & Lire\_Arguments & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} \\
+        & Afficher\_Caractere & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} \\
+        & Creer\_Table\_Huffman & & \ding{51} & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Ecrire\_Bits\_8 & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} \\
+        & Ecrire\_Structure\_Arbre & & \ding{51} & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Ecrire\_Code & & \ding{51} & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Lire\_Bit & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} \\
+        & Fermer\_Securise & & \ding{51} & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        \SetCell[r=14]{c} \rotatebox{45}{P\_Arbre\_Huffman} & Initialiser & \ding{51} & \ding{51} & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Detruire & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Creer\_Fils\_ & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Descendre\_Fils\_ & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Set\_Fils\_ & & \ding{51} & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Get\_Fils\_ & & \ding{51} & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Remonter\_Parent & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Set\_Valeur & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Get\_Valeur & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Set\_Poids & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Get\_Poids & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Est\_Feuille & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Est\_Fils\_ \_Libre & & \ding{51} & & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+        & Afficher & \ding{51} & \ding{51} & \ding{51} & \ding{51} & & \ding{51} & \ding{51} & \ding{51} \\
+    \end{tblr}
+\end{table}
+
+
+
+
+
+\newpage
+\section{Difficultés et solutions}
+
+\paragraph{Généricité des programmes}
+
+Il fallait produire un programme qui fonctionne tant pour du texte que pour des images, des audios, ou des fichiers dont on ne connaît pas le contenu.
+
+Nous avons donc fait le choix de travailler tous les fichiers comme binaires, octet par octet.
+
+\paragraph{Codage}
+
+Nous avions d'abord implémenté un codage sur 8 bits maximum. Les tests nous ont vite ramenés à la réalité...
+
+Comme nous codons des octets qui peuvent prendre 256 valeurs, et que nous ajoutons un marqueur de fin de données, le codage est effectué sur jusqu'à 257 valeurs différentes. L'arbre de Huffman aura donc une profondeur maximale de 256. Il faut donc stocker le code sur un tableau de 32 octets pour disposer des 256 bits nécessaires.
+
+Il a été à un moment envisagé de stocker le code sur un tableau d'octets de taille dynamique (entre 1 et 32) pour limiter l'usage de mémoire. Cependant, cette solution fut rapidement écartée, cela complexifiant trop les algorithmes et fonctions.
+
+\paragraph{Cas des fichiers vides}
+
+Il y avait un risque que le codage ne fonctionne pas sur les fichiers vides. De plus, nous aurions eu un fichier compressé plus lourd que le fichier initial. Nous avons donc fait le choix de coder un fichier vide...par un fichier vide.
+
+
+
+
+
+\newpage
+\section{Conclusion et bilan}
+
+\subsection{Bilan technique}
+A la date de présentation et de rendu, nous estimons que le projet est totalement terminé. Celui-ci fonctionne parfaitement sur n'importe quel fichier et nous estimons qu'il ne reste rien de majeur à améliorer.
+
+Les seules améliorations mineures pourraient être :
+\begin{itemize}
+	\item Coder le code sur un tableau de taille dynamique (il est fixé à 32 actuellement) dans la table de Huffman.
+	\item Trouver un moyen de s'assurer, au moment de la décompression, que l'on travaille bien sur un fichier compressé par la méthode de Huffman. On pourrait par exemple formater le fichier compressé en ajoutant les 7 octets HUFFMAN (leur code ASCII) en début et fin de fichier.
+\end{itemize}
+
+
+\subsection{Bilans personnels}
+
+\paragraph{Sami}
+Durant ce projet, j'ai eu la chance d'en apprendre plus sur la lecture de fichier en général. Au début, le sujet m'a paru compliqué et j'ai mis un peu de temps à comprendre certains points (notamment la réalisation des tests pour la compression) qui ont directement été clarifiés en TP par notre professeur mais aussi par l'intermédiaire de mon binôme Aurélien.
+
+En conclusion, ce fut un projet enrichissant qui m'a demandé un peu de temps au début pour bien comprendre les principes, mais qui ensuite m'a permis d'avancer dans le projet.
+
+
+
+
+
+
+\paragraph{Aurélien}
+Il est clair que j'ai pris du plaisir à faire ce projet. En effet, j'apprécie particulièrement manipuler des fichiers binaires, et j'avais déjà pratiqué cela lors de mon stage en fin de prépa.
+
+Je n'ai cependant pas l'impression d'avoir << appris >> quelque chose grâce à ce projet.
+
+Aussi, je retiens l'utilité de faire des raffinages (simples, pas comme en début d'année...). Cela permet de dégrossir le travail et de savoir dans quelle direction on avance au fur et à mesure de l'avancement du travail.
+
+Je ne saurais pas dire le temps que j'y ai passé. Cela doit avoisiner les 80 heures. Les parties qui ont pris le plus de temps sont : raffinages (je les ai volontairement assez détaillé pour ne pas peiner pendant l'écriture du code), tests et écriture du rapport.
+
+Pour résumer, je ne suis pas mécontent de ce projet.
+
+
+
+
+
+\newpage
+\printbibliography
+\addcontentsline{toc}{section}{Références}
+
+
+
+\end{document}

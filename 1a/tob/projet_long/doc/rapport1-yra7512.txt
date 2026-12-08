@@ -1,0 +1,41 @@
+---
+title: "Rapport itération 1 Yan"
+author: 
+- Yan Rabefaniraka
+date: 14 Avril 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/rapport1-yra7512.pdf rapport1-yra7512.txt
+~~~
+
+# Environnement 
+
+Je me suis chargé de créer le serveur *discord* qui sert de canal de communication à l'équipe. J'y garde aussi les liens utiles dans un canal
+séparé pour se retrouver. J'en ai aussi profité pour créer la base du rapport en *LateX* à partir d'un ancien rapport de BE. Ce dernier a
+ensuite été remanié et simplifié par les autres membres pour satisfaire les besoins de l'équipe.
+
+
+# Interface Graphique séparée - Catalogue
+
+Ayant eu un Partiel en Session 2 conséquent pour le lundi du rendu, je me suis mis tardivement sur le projet. Ainsi, il restait pour tâche
+l'apprivoisement de JavaFX, en commençant par l'interface graphique séparée du catalogue. J'ai donc créé l'outil visuel qui permettra a
+l'utilisateur de visualiser le catalogue courant et d'y ajouter / supprimer / modifier des éléments.
+Pour ce faire j'ai utilisé la classe _TableView_ de JavaFX qui permet de construire un tableau auquel on peut ajouter des colonnes.
+
+
+# Difficultés et pistes d'amélioration
+
+A cause du travail à distance en SSH sur les machines de l'école, il est impossible d'obeserver l'affichage obtenu. X2Go en solution de repli
+est très laborieux à utiliser et il semblerait qu'un problème de pilote graphique se pose. J'ai donc pour l'instant seulement pu tester
+l'interace sur une machine Windows.
+
+Améliorations:
+
+- Terminer la récupération de la liste d'équipements afin de les afficher.
+- Créer des champs d'entrée pour ajouter des équipements.
+- Créer un affichage détaillé des équipements sur survol de la souris.

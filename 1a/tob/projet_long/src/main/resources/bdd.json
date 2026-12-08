@@ -1,0 +1,175 @@
+{
+	"forme": {
+		"champs_communs": {
+			"nom": ["Nom", "Nom d'affichage", "texte"],
+			"description": ["Description", "", "texte"],
+			"image": ["Chemin vers l'image", "Absolu ou relatif", "texte"],
+			"id": ["Id", "Id unique", "texte"]
+		},
+		"lumieres": {
+			"categorie": "Lumières",
+			"champs": {
+				"alim": ["Alimentation", "Type du connecteur", "unique:C13C14|Intégré|PowerCon|PowerConTrue1"],
+				"in3": ["Entrées DMX3", "", "booleen"],
+				"in5": ["Entrées DMX5", "", "booleen"],
+				"out3": ["Sorties DMX3", "", "booleen"],
+				"out5": ["Sorties DMX5", "", "booleen"],
+				"nb_adresses_dmx": ["Nombre adresses DMX", "Nombre d'adresses occupées", "nombre"],
+				"puissance": ["Puissance", "Watts", "nombre"]
+			}
+		},
+		"enceintes": {
+			"categorie": "Enceintes",
+			"champs": {
+				"type": ["Type", "", "unique:Actif|Passif"],
+				"impedance": ["Impédance", "Ohms", "nombre/type==Passif"],
+				"puissance": ["Puissance", "Watts", "nombre"],
+				"freq_min": ["Fréquence min", "Hz", "nombre"],
+				"freq_max": ["Fréquence max", "Hz", "nombre"]
+			}
+		},
+		"consoles_son": {
+			"categorie": "Consoles son",
+			"champs": {
+				"in_xlr": ["Entrées XLR", "", "nombre"],
+				"in_jack": ["Entrées Jack", "", "nombre"],
+				"out_xlr": ["Sorties XLR", "", "nombre"],
+				"out_jack": ["Sorties Jack", "", "nombre"],
+				"puissance": ["Puissance", "Watts", "nombre"]
+			}
+		},
+		"consoles_lumiere": {
+			"categorie": "Consoles lumière",
+			"champs": {
+				"out": ["Sorties DMX", "", "nombre"],
+				"puissance": ["Puissance", "Watts", "nombre"]
+			}
+		},
+		"stageboxs": {
+			"categorie": "Stageboxs",
+			"champs": {
+				"in": ["Entrées", "", "nombre"],
+				"out": ["Sorties", "", "nombre"],
+				"consoles_compatibles": ["Consoles compatibles", "", "multi<-consoles_son[id]"],
+				"puissance": ["Puissance", "Watts", "nombre"]
+			}
+		},
+		"micros": {
+			"categorie": "Micros",
+			"champs": {
+				"phantom": ["Alimentation phantom", "+48V", "booleen"]
+			}
+		},
+		"amplis": {
+			"categorie": "Amplis",
+			"champs": {
+				"in": ["Entrées", "", "nombre"],
+				"out": ["Sorties", "", "nombre"],
+				"puissance": ["Puissance", "Watts", "nombre"],
+				"gain": ["Gain", "dB", "nombre"],
+				"limiteur": ["Limiteur", "V", "nombre"],
+				"puissance_2ohms": ["Puissance sous 2 ohms", "Watts", "nombre"],
+				"puissance_4ohms": ["Puissance sous 4 ohms", "Watts", "nombre"],
+				"puissance_8ohms": ["Puissance sous 8 ohms", "Watts", "nombre"],
+				"puissance_16ohms": ["Puissance sous 16 ohms", "Watts", "nombre"]
+			}
+		},
+		"processeurs": {
+			"categorie": "Processeurs",
+			"champs": {
+				"nb_canaux_out": ["Nombre de canaux de sortie", "", "nombre"],
+				"puissance": ["Puissance", "Watts", "nombre"],
+				"gain": ["Gain", "dB", "nombre"]
+			}
+		},
+		"splitters_dmx": {
+			"categorie": "Splitters DMX",
+			"champs": {
+				"in3": ["Entrée DMX3", "", "booleen"],
+				"in5": ["Entrée DMX5", "", "booleen"],
+				"out3": ["Sorties DMX3", "", "nombre"],
+				"out5": ["Sorties DMX5", "", "nombre"],
+				"puissance": ["Puissance", "Watts", "nombre"]
+			}
+		},
+		"dis": {
+			"categorie": "DIs (Boitiers de direct)",
+			"champs": {
+			}
+		},
+		"armoires_elec": {
+			"categorie": "Armoires électriques",
+			"champs": {
+				"amperage_total": ["Ampérage total", "Ampères", "nombre"],
+				"nb_phases": ["Nombre de phases", "", "nombre"],
+				"nb_sous_phases": ["Nombre de sous-phases par phase", "", "nombre"]
+			}
+		}
+	},
+
+	"equipements": {
+		"lumieres": [
+			{
+				"nom": "Beam 200",
+				"description": "",
+				"image": "",
+				"id": "beam200",
+				"alim": "PowerCon",
+				"in3": true,
+				"in5": false,
+				"out3": true,
+				"out5": false,
+				"nb_adresses_dmx": 20,
+				"puissance": 300
+			}
+		],
+		"enceintes": [
+			{
+				"nom": "Martin X15",
+				"description": "",
+				"image": "",
+				"id": "x15",
+				"type": "Passif",
+				"impedance": 8,
+				"puissance": 400,
+				"freq_min": 55,
+				"freq_max": 20000
+			},
+			{
+				"nom": "QSC K12.2",
+				"description": "",
+				"image": "",
+				"id": "k12.2",
+				"type": "Actif",
+				"puissance": 2000,
+				"freq_min": 50,
+				"freq_max": 20000
+			}
+		],
+		"consoles_son": [],
+		"consoles_lumiere": [],
+		"stageboxs": [],
+		"micros": [],
+		"amplis": [
+			{
+				"nom": "LabGruppen FP10000Q",
+				"description": "",
+				"image": "",
+				"id": "labgruppenfp10000q",
+				"in": 4,
+				"out": 4,
+				"puissance": 10000,
+				"gain": 35,
+				"limiteur": 150,
+				"puissance_2ohms": 2500,
+				"puissance_4ohms": 2100,
+				"puissance_8ohms": 1300,
+				"puissance_16ohms": 660
+			}
+		],
+		"processeurs": [],
+		"splitters_dmx": [],
+		"dis": [],
+		"armoires_elec": []
+	}
+}

@@ -1,0 +1,39 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Rapport individuel itération 1 \\ Projet long TOB}
+\author{Benjelloun Harzimi Saad}
+\date{13 Avril 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Partie développée}
+
+Dans le cadre de ce projet, j'ai développé l'interface textuelle de test permettant d'interagir avec le catalogue d'équipements. Ce module, nommé \texttt{TestTextuel}, permet :
+
+\begin{itemize}
+  \item d'ajouter un équipement dans une catégorie (ex. ``lumieres'') ;
+  \item de supprimer un équipement par son identifiant ;
+  \item de lister les équipements par catégorie.
+\end{itemize}
+
+\section*{Utilisation de JSON}
+
+Pour gérer les données des équipements, j'ai utilisé la bibliothèque \texttt{javax.json}. Elle permet de créer et manipuler des objets JSON facilement :
+
+\begin{itemize}
+  \item \texttt{JsonObjectBuilder} pour construire des objets JSON ;
+  \item \texttt{JsonObject.getString()}, \texttt{.getBoolean()}, etc. pour accéder aux champs ;
+  \item La structure JSON est utilisée pour stocker dynamiquement les caractéristiques propres à chaque type d'équipement.
+\end{itemize}
+
+\section*{Pistes d'amélioration}
+
+Le menu pourrait être rendu plus robuste (validation d'entrée, messages d'erreur, etc.). On pourrait aussi automatiser la lecture des champs via le fichier ``forme'' pour ne pas coder en dur les champs comme pour ``lumieres''.
+
+\end{document}

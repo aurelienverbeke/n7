@@ -1,0 +1,20 @@
+---
+title: "Rapport itération 1 Thomas"
+author: 
+- Thomas RODRIGUES LARCHER
+date: 14 Avril 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/rapport1-trr8404.pdf rapport1-trr8404.txt
+~~~
+
+# Développement
+
+Je me suis chargé du développement de la classe Equipement dans son entièreté.
+
+J'ai aussi développé un programme de test pour les méthodes toString et modifier de Equipement.

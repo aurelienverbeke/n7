@@ -1,0 +1,56 @@
+---
+title: "Manuel utilisateur itération 1"
+author: 
+- Amir Sif Eddine BERSALI
+- Aurélien VERBEKE
+- Nahel POLAERT
+- Saad BENJELLOUN HARZIMI
+- Thomas RODRIGUES--LARCHER
+- Yan RABEFANIRAKA
+date: 13 Avril 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/manuel-utilisateur1.pdf manuel-utilisateur1.txt
+~~~
+
+# Introduction
+
+Ce manuel a pour but de présenter le fonctionnement de l'application développée dans le cadre de l’itération 1.
+Il décrit brièvement les classes principales, les étapes pour utiliser l'application et les instructions pour interagir avec l’interface textuelle.
+
+# Prérequis
+
+- Java installé 
+- Le fichier `bdd.json` doit être placé dans le répertoire de travail
+- Le code utilise la librairie JavaFX qui peut nécessiter une version de JDK supérieure à 11.
+
+# Relations entre les classes
+
+Les trois classes du projet sont reliées entre elles par deux relations d'association.
+La classe Catalogue utilise la classe Equipement avec son attribut "equipements".
+La classe Catalogue utilise la classe BaseDonnees avec son attribut "bdd".
+
+Se référer au javaDoc pour plus d'informations sur les classes et méthodes.
+
+# Utilisation du catalogue
+
+Les fonctionnalités du projet sont principalement dans la classe Catalogue : ajouter, modifier, supprimer.
+On peut faire appel à ces méthodes directement.
+
+Pour créer un Catalogue, il faut une base de données (BaseDonnees).
+
+Une base de données (BaseDonnees) se crée à l'aide d'un fichier json. 
+Un fichier json "bdd.json" est fournit.
+
+# Utilisation de l'interface textuelle
+
+Une interface textuelle pour interagir avec un catalogue basé sur "bdd.json" est fournie (TestTextuel). 
+Pour la lancer il faut entrer la commande : java TestTextuel.
+Cette interface est composée d'un menu avec des actions possibles (de 1 à 4).
+
+

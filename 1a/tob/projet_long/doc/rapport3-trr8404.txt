@@ -1,0 +1,32 @@
+---
+title: "Rapport itération 3 Thomas"
+author: 
+- Thomas RODRIGUES LARCHER
+date: 26 Mai 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/rapport3-trr8404.pdf rapport3-trr8404.txt
+~~~
+
+# Interface utilisateur
+
+Pendant cette itération j'ai développé une nouvelle fonctionnalité : le dessin d'équipements.
+J'ai aussi amélioré l'utilisation des boutons pour interagir avec le catalogue.
+
+**Dessiner des équipements**
+
+J'ai développé cette fonctionnalité dans la classe ApplicationFenetre. 
+La méthode creationPanneauDessus() permet de réaliser le dépot et la suppression d'équipements.
+
+Cette fonctionnalité a aussi permis de tester et corriger la méthode relierComposants() développée par Saad à l'itération précédente.
+
+**Améliorer les boutons**
+
+En me basant sur l'implémentation du bouton Ajouter de l'itération précédente, j'ai développé la fonction des boutons Modifier et Supprimer.
+
+J'ai ensuite modifié le code des boutons et du catalogue pour le rendre dynamique (ajouter un équipement l'affiche directement dans le menu déroulant).

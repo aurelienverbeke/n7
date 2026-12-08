@@ -1,0 +1,88 @@
+---
+title: "Choix des sujets - Projet long TOB - Groupe GH01"
+author: 
+- Amir Sif Eddine BERSALI
+- Aurélien VERBEKE
+- Nahel POLAERT
+- Saad BENJELLOUN HARZIMI
+- Thomas RODRIGUES--LARCHER
+- Yan RABEFANIRAKA
+date: 07 Février 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc --toc -N -o ../livrables/sujets.pdf sujets.txt
+~~~
+
+
+Les 4 sujets qui suivent sont classés par ordre de préférence. Ainsi, notre préféré est celui qui se situe en tête de liste.
+
+\pagebreak
+
+# Outil technique pour CAn7
+
+L'objectif de cet outil serait de fournir à l'association technique CAn7 un outil facilitant la préparation de ses prestations.
+
+Actuellement, la préparation de ces dernières est faite à la main, ou en utilisant des outils externes peu configurables et qui ne sont pas parfaitement adaptés aux besoins de l'association.
+
+L'interface permettrait donc de disposer du matériel sur une feuille blanche (manière *drag and drop*) et de l'interconnecter en des réseaux de différentes natures dans les buts suivants :
+
+- Calculer la répartition des matériels sur les différentes phases électriques
+- Créer des plans de câblage pour les systèmes son
+- Créer des plans de câblage pour les systèmes lumière
+- Préparer les *patch* lumière et son (matériels à disposition et organisation)
+- Calculer des données techniques pour la configuration des processeurs son en fonction des amplificateurs et enceintes utilisées
+- Calculer des données techniques pour le placement des enceintes sur une scène
+
+L'utilisateur aura donc trois onglets à sa disposition : feuille de travail avec les éléments et leurs liens, résumé des plans de câblage, et données techniques avec schémas et détails de calcul.
+
+L'outil signalera bien entendu tout oubli ou erreur de l'utilisateur.
+
+Il sera possible d'importer et exporter les << scènes >> (*i.e.* les éléments reliés entre eux et les calculs associés effectués) à des fins de partage.
+Les utilisateurs pourront aussi exporter les scènes sous format << lisible >> (PDF par exemple). Ces fichiers qui contiendront tous les plans, réseaux et données techniques seront très utiles sur les installations lors des prestations.
+
+# *Coloc7* - Outil de gestion de colocation
+
+Une application dédiée à faciliter la vie des habitants d'une colocation. Cela inclut :
+
+- Entrer dans l'application les membres / nouveaux membres de la colocation.
+- Assigner les tâches ménagères hebdomadaires (au hasard ou manuellement, au choix de
+l'utilisateur) avec un petit emploi du temps ou bien une *To-do-list*.
+- Faire l'inventaire commun (nourriture, produits ménagers notamment) et permettre
+d'envoyer un rappel d'achat quand il n'y en a plus ou presque plus. Ce système de rappel
+pourrait être personnalisé par l'utilisateur avec par exemple le nombre limite d'objets
+restants avant le rappel.
+- Prendre en compte la présence de chacun dans la coloc, *i.e* si l'un d'eux est en
+voyage, il ne sera pas pris en compte dans l'assignation des tâches ménagères.
+
+Cet outil parle à certains d'entre nous qui sommes en colocation et pour qui la
+communication avec nos pairs est parfois difficile. Offrir un outil organisationnel de la
+sorte faciliterait les problèmes de poubelles oubliées, de vaisselle non faite...,
+en plus de permettre à chacun de mieux s'organiser de son côté.
+
+\pagebreak
+
+# *Coinche7* - Numérisation du jeu iconique de la *Coinche*
+
+Une simple implémentation numérique de la [belote coinchée](https://fr.wikipedia.org/wiki/Coinche).
+
+Le jeu fonctionnera par réseau entre 4 joueurs. Un joueur créera une partie (un salon) et les 3 autres joueurs s'y connecteront.
+
+Il y aura une interface graphique qui permettra à chaque joueur de jouer : choix des cartes, affichage des scores...
+
+On pourra aussi mettre en place un système d'aides, par exemple un affichage des cartes déjà jouées.
+
+# *Transla7e* - Convertisseur de raffinages en code
+
+L'application permettra à un utilisateur de donner des raffinages en suivant une convention particulière et donnera une transcription en un certain langage (Ada, C...).
+
+Fonctionnalités principales :
+
+- L'interface utilisateur imposera une structure particulière du raffinage (par exemple : cases à compléter et blocs *drag-and-drop*)
+- L'interface indiquera les erreurs ou simples *warnings* (verbes à l'infinitif, majuscules, degré de raffinage, trop de structures de contrôle, etc...)
+- Le raffinage donné pourra contenir des parties non développées
+- Les commentaires et flots de données seronts transcrits

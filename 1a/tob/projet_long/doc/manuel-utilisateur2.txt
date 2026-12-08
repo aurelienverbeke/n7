@@ -1,0 +1,52 @@
+---
+title: "Manuel utilisateur itération 2"
+author: 
+- Amir Sif Eddine BERSALI
+- Aurélien VERBEKE
+- Nahel POLAERT
+- Saad BENJELLOUN HARZIMI
+- Thomas RODRIGUES--LARCHER
+- Yan RABEFANIRAKA
+date: 11 Mai 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/manuel-utilisateur2.pdf manuel-utilisateur2.txt
+~~~
+
+# Introduction
+
+Ce manuel a pour but de présenter le fonctionnement de l'application développée dans le cadre des itérations 1 et 2.
+Il décrit brièvement les classes principales, les étapes pour utiliser l'application et les instructions pour intéragir avec l’interface.
+
+# Prérequis
+
+- Java et Maven installés
+- Installer les dependances avec clean_install.sh
+- Compiler avec compiler.sh
+- Un fichier base de données doit être placé dans le répertoire de travail.
+
+# Relations entre les classes
+
+Les trois classes du projet sont reliées entre elles par deux relations d'association.
+La classe Catalogue utilise la classe Equipement avec son attribut "equipements".
+La classe Catalogue utilise la classe BaseDonnees statique.
+
+Se référer à la JavaDoc pour plus d'informations sur les classes et méthodes.
+
+# Utilisation du catalogue
+
+Les fonctionnalités du projet sont principalement dans la classe Catalogue : ajouter, modifier, supprimer.
+On peut faire appel à ces méthodes directement.
+
+Pour créer un catalogue, il faut une base de données (BaseDonnees) déjà ouverte.
+Une base de données (BaseDonnees) se crée à l'aide d'un fichier json qui respecte le schéma attendu (voir `resources/schema_bdd.json`). Un fichier pré-rempli est donné : `resources/bdd.json`.
+
+# Utilisation de l'interface
+
+On peut lancer l'interface avec la commande `./lancer.sh ui.ApplicationFenetre`.
+Elle ne permet pour l'instant rien et se contente d'afficher simplement le catalogue à droite de l'écran.

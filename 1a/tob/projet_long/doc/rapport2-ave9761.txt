@@ -1,0 +1,36 @@
+---
+title: "Rapport itération 2 Aurélien"
+author: 
+- Aurélien VERBEKE
+date: 11 Mai 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc -o ../livrables/rapport2-ave9761.pdf rapport2-ave9761.txt
+~~~
+
+# Maven
+
+Dans cette itération, je me suis d'abord chargé du passage du projet sous le gestionnaire de dépendances Maven. Il devenait trop compliqué de compiler "à la main" avec des librairies telles que Jackson ou JavaFX.
+
+J'ai créé des scripts d'installation, compilation et lancement pour faciliter le travail de l'équipe et l'adaptation de cette dernière à l'outil.
+
+# Changement de librairie JSON
+
+Nous avions commencé par utiliser la librairie API native JSON pour Java.
+
+Après d'autres recherches, nous avons trouvé la librairie Jackson qui s'est finalement avérée plus efficace et généralement plus utilisée. Elle permet en effet de faire des traitements automatiquement, par exemple créer une copie non modifiabled'un objet JSON.
+
+J'ai donc converti les classes existantes pour utiliser la librairie Jackson.
+
+# Tests
+
+Un gros travail a aussi été de tester les classes concernant le catalogue et la base de données.
+
+J'ai commencé par ajouter des vérifications dans les classes `Catalogue`, `Equipement` et `BaseDonnees`, et créer les exceptions nécessaires.
+
+J'ai ensuite écrit les classes de test JUnit de `Catalogue` et `BaseDonnees`.

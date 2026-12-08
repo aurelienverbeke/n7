@@ -1,0 +1,80 @@
+---
+title: "Structures des fichiers JSON - Projet long TOB - Groupe GH01"
+author: 
+- Amir Sif Eddine BERSALI
+- Aurélien VERBEKE
+- Nahel POLAERT
+- Saad BENJELLOUN HARZIMI
+- Thomas RODRIGUES--LARCHER
+- Yan RABEFANIRAKA
+date: 21 avril 2025
+geometry: margin=2cm
+output: pdf_document
+---
+
+**Remarque :** Fichier engendré avec:
+
+~~~
+pandoc --toc -N -o ../livrables/structures_json.pdf structures_json.txt
+~~~
+
+\pagebreak
+
+# Base de données
+
+La structure est donnée par le schéma de la base de données dans `src/main/resources/schema_bdd.json`.
+
+Il est à savoir que :
+
+- Toutes les bases de données utilisées doivent respecter ce schéma.
+- Les champs sont à ne pas changer sans reporter les changements dans le code de l'application.
+
+# Graphes de dessin
+
+La structure est la suivante :
+
+~~~
+{
+        "equipements": {
+                "beam200-1": {
+                        "type": "beam200", // id de l'équipement dans la bdd
+                        "categorie": "lumieres" // categorie de l'équipement dans la bdd
+                }
+        }
+        
+        "adjacences": {
+                "noeud1": ["noeud2"],
+                "noeud2": ["noeud1", "noeud3"],
+                "noeud3": ["noeud2"]
+        },
+
+        "noeuds": {
+                "noeud1": {//donnees},
+                "noeud2": {//donnees},
+                "noeud3": {//donnees}
+        },
+
+        "aretes": {
+                "arete1": {
+                        "from": "noeud1",
+                        "to": "noeud2",
+                        "donnees": {//donnees}
+                },
+                "arete2": {
+                        "from": "noeud1",
+                        "to": "noeud2",
+                        "donnees": {//donnees}
+                },
+                "arete3": {
+                        "from": "noeud2",
+                        "to": "noeud3",
+                        "donnees": {//donnees}
+                }
+        },
+
+        "groupes": [
+                ["noeud1", "noeud2"],
+                ["noeud3"]
+        ]
+}
+~~~

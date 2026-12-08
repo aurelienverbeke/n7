@@ -1,0 +1,13 @@
+* Il faudrait rappeler l'objectif du projet.
+* Si Aurélien connait bien l'association, il devrait plutôt être PO (Product
+  Owner).
+* Quelles sont les « user stories » qui sont traitées dans la première
+  itération ?
+* Il faut un petit texte associé au diagramme de classe qui explique les
+  principaux éléments.
+* Dans BaseDonnes, ne faudrait-il pas cacher la partie JSON et donc avoir des
+  objets de type Equipement en paramètre ?  Ici, vous allez devoir manipuler
+  des objets JSON dans toutes votre application.  Ce n'est pas le plus
+  pratique...
+* Dans Catalogue.getCategories() : utiliser toArray(new String[] {}) permet
+  d'éviter le transtypage (et conserve le contrôle de type).
